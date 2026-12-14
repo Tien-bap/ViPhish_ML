@@ -1,0 +1,90 @@
+{
+  "id": "A_URL_XGBoost",
+  "status": "verified_for_release",
+  "artifact": {
+    "path": "artifacts/research/A_URL_XGBoost/model.joblib",
+    "bytes": 17147,
+    "sha256": "2cce6eeca1882ae75594630f7d367112da38143cb3f93aca1d45d92fb87342f2"
+  },
+  "source_artifact": {
+    "path": "models/research_models/A_URL_XGBoost.joblib",
+    "bytes": 17147,
+    "sha256": "2cce6eeca1882ae75594630f7d367112da38143cb3f93aca1d45d92fb87342f2"
+  },
+  "model": {
+    "algorithm": "XGBoost XGBClassifier",
+    "input_modalities": [
+      "URL"
+    ],
+    "feature_columns": [
+      "url_length",
+      "url_host_length",
+      "url_subdomain_count",
+      "url_dot_count",
+      "url_hyphen_count",
+      "url_digit_count",
+      "url_special_count",
+      "url_is_ip",
+      "url_https",
+      "url_query_parameter_count",
+      "url_path_depth",
+      "url_suspicious_keyword_count",
+      "url_punycode",
+      "url_entropy",
+      "url_has_at",
+      "url_has_port",
+      "url_fragment_length",
+      "url_query_length"
+    ],
+    "feature_count": 18,
+    "preprocessing": "SimpleImputer(strategy=median), serialized in the sklearn Pipeline."
+  },
+  "labels": {
+    "0": "SAFE",
+    "1": "PHISHING"
+  },
+  "training": {
+    "dataset_sha256": "d313bcd3fbad6934486da04ab1e54987b38e0a7a772baa29337cff166faba32f",
+    "samples": 311,
+    "class_counts": {
+      "SAFE": 200,
+      "PHISHING": 111
+    },
+    "random_seed": 42,
+    "train_samples": 243,
+    "reused_holdout_samples": 68,
+    "grouped_outer_cv_folds": 2,
+    "inner_tuning_folds": 2,
+    "threshold": 0.5
+  },
+  "evaluation": {
+    "accuracy": 0.8382352941176471,
+    "precision_phishing": 0.7407407407407407,
+    "recall_phishing": 0.8333333333333334,
+    "f1_phishing": 0.7843137254901961,
+    "macro_f1": 0.8274509803921568,
+    "pr_auc_average_precision": 0.9175267667115492,
+    "roc_auc": 0.9389204545454546,
+    "fpr": 0.1590909090909091,
+    "cv_macro_f1_oof": 0.873343261355175,
+    "cv_recall_phishing_oof": 0.8160919540229885,
+    "cv_pr_auc_oof": 0.912966764027822,
+    "tn": 37,
+    "fp": 7,
+    "fn": 4,
+    "tp": 20,
+    "test_sample_count": 68
+  },
+  "dependencies": {
+    "Python": "3.14.4",
+    "joblib": "1.6.0",
+    "scikit-learn": "1.10.0",
+    "numpy": "2.5.5",
+    "xgboost": "3.4.1"
+  },
+  "load_only_example": "import joblib; model = joblib.load('artifacts/research/A_URL_XGBoost/model.joblib')",
+  "limitations": [
+    "Metrics use the reused 68-sample holdout.",
+    "No CLI/API for prediction on new samples is included."
+  ]
+}

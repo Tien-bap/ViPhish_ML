@@ -1,6 +1,6 @@
 # ViPhish_ML
 
-ViPhish_ML là dự án xử lý dữ liệu và nghiên cứu mô hình phân loại mẫu `SAFE`/`PHISHING` từ export ML của ViPhish. Repository chứa mã nguồn, cấu hình và test; không chứa dataset, database, checkpoint hay kết quả chạy trên dữ liệu nghiên cứu.
+ViPhish_ML là dự án xử lý dữ liệu và nghiên cứu mô hình phân loại mẫu `SAFE`/`PHISHING` từ export ML của ViPhish. Repository chứa mã nguồn, cấu hình, test và một số model artifact đã được rà soát để chia sẻ nội bộ. Repository không chứa dataset, database, HTML/DOM theo mẫu hoặc dự đoán theo từng mẫu.
 
 ## 1. Quan hệ với ViPhish_App
 
@@ -34,13 +34,13 @@ tests/                  test loader, feature, pipeline, metric và model researc
 requirements*.txt       dependencies theo nhóm và snapshot môi trường
 ```
 
-Kết quả chạy được ghi vào `data/`, `reports/` và `models/`; các thư mục này bị loại khỏi Git. `config/` và `notebooks/` trong thư mục nguồn ban đầu không có file cần thiết cho workflow hiện tại.
+Kết quả chạy cục bộ được ghi vào `data/`, `reports/` và `models/`; các thư mục này bị loại khỏi Git. Các model được chọn để phát hành được sao chép đã kiểm tra vào `artifacts/`. `config/` và `notebooks/` trong thư mục nguồn ban đầu không có file cần thiết cho workflow hiện tại.
 
 ## 3. Thuật toán và mô hình có trong source
 
 Workflow baseline trong `src.cli` so sánh 5 estimator: Dummy prior, Logistic Regression, Random Forest, Linear SVM và Gradient Boosting; trên 7 nhóm feature: URL, HTML, DOM, text và các tổ hợp được khai báo trong `src/features/extract.py`. Holdout và cross-validation tôn trọng leakage group. Chọn model cuối từ URL_ONLY, HTML_ONLY, TEXT_ONLY, URL_HTML; các nhóm có DOM chỉ mang tính thăm dò vì định dạng DOM có thể bị confound với nhãn trong dữ liệu hiện tại.
 
-Workflow nghiên cứu tùy chọn trong `src.research_cli` có các nhánh:
+Workflow nghiên cứu trong `src.research_cli` có các nhánh:
 
 - A: XGBoost trên đặc trưng URL.
 - B: XGBoost trên URL và HTML.
@@ -48,7 +48,7 @@ Workflow nghiên cứu tùy chọn trong `src.research_cli` có các nhánh:
 - D: PhoBERT fine-tune với một chunk đầu hoặc tối đa tám chunk, late fusion cùng B.
 - E: Logistic Regression stacking từ dự đoán out-of-fold của A, B, C và D multi-chunk.
 
-Tham số được đặt trong source và `configs/research_models.json`. Workflow research cần PhoBERT checkpoint, VnCoreNLP và các cache/split sinh từ workflow baseline; nó không phải bước nhẹ để chạy thử. Checkpoint và output của nghiên cứu không nằm trong repository.
+Tham số được đặt trong source và `configs/research_models.json`. Chạy lại workflow research cần PhoBERT checkpoint, VnCoreNLP và các cache/split sinh từ workflow baseline; đây không phải bước nhẹ để chạy thử. Các checkpoint sinh ra cục bộ không tự động được thêm vào Git. Một số artifact đã chọn và đánh giá tổng hợp được lưu riêng trong `artifacts/`.
 
 ## 4. Môi trường và dependencies
 
@@ -156,10 +156,35 @@ Test hiện có bao phủ loader bằng ZIP fixture nhỏ tạo trong test, ki�
 - Dataset phải khớp checksum đã ghim; cập nhật dataset chưa được tự động hỗ trợ.
 - Không có demo dataset trong repository; test dùng fixture tổng hợp nhỏ, không đại diện dữ liệu nghiên cứu.
 - Chưa có API/CLI inference cho mẫu mới, dịch vụ triển khai, tích hợp App, calibration hoặc chọn ngưỡng theo chi phí vận hành.
-- PhoBERT chạy CPU trong cấu hình research đã khai báo và cần checkpoint ngoài repository; huấn luyện research có thể tốn thời gian, RAM và dung lượng lưu trữ.
+- Huấn luyện PhoBERT chạy CPU theo cấu hình research đã khai báo, cần base checkpoint riêng và có thể tốn thời gian, RAM, dung lượng lưu trữ. Các fine-tuned checkpoint được duyệt để chia sẻ nằm trong Git LFS.
 - Domain grouping dùng heuristic suffix offline; kết quả chỉ là nghiên cứu trên dữ liệu được cấp quyền, không phải bằng chứng sẵn sàng production.
 - Không có license riêng được thêm vào bản này. Việc sử dụng dữ liệu và source cần tuân theo quyền truy cập, chính sách nghiên cứu và giấy phép của các thành phần upstream.
 
 ## Những gì không được commit
 
 `.gitignore` loại dataset/export ZIP, database, cache/feature, reports và dự đoán, checkpoint/model, virtualenv, file môi trường và file tạm. Chỉ đưa dữ liệu vào thư mục làm việc cục bộ; không thêm credentials hoặc dữ liệu nghiên cứu vào commit.
+
+## 11. Model artifacts đã huấn luyện
+
+Các artifact đã kiểm kê nằm dưới `artifacts/` trên nhánh `develop`; dataset và output theo từng mẫu không được phát hành. Manifest và catalog ghi SHA-256, kích thước, label mapping, cấu hình, dependencies, feature schema và trạng thái phát hành: [`artifacts/manifest.json`](artifacts/manifest.json), [`artifacts/catalog.json`](artifacts/catalog.json). Tải và load chi tiết xem [`artifacts/README.md`](artifacts/README.md).
+
+Source có 7 loại estimator tính cả Dummy prior làm baseline tham chiếu: Logistic Regression, Random Forest, Linear SVM, Gradient Boosting, XGBoost, PhoBERT fine-tuning và Dummy. Baseline đã so sánh các estimator bằng grouped CV; chỉ model được chọn và các artifact research đã lưu được tính là model artifacts bên dưới. Hai file initial run có cùng SHA-256 nên chỉ tính là một model duy nhất.
+
+Dataset huấn luyện là export có SHA-256 `d313bcd3fbad6934486da04ab1e54987b38e0a7a772baa29337cff166faba32f`, gồm 311 mẫu (200 SAFE, 111 PHISHING). Baseline dùng seed 42, 243 mẫu train, holdout nhóm 68 mẫu và 5 grouped folds. Research A–E dùng cùng dataset/split, seed 42, hai grouped outer folds cho A–D; E chỉ có kết quả holdout. Tất cả kết quả trong bảng là holdout 68 mẫu đã được dùng lại trong các lần phân tích, không phải đánh giá độc lập mới.
+
+| Model đã lưu | Thuật toán và đầu vào | Kích thước gốc | Accuracy | Macro-F1 | Recall PHISHING | AP (average precision) | Trạng thái |
+|---|---|---:|---:|---:|---:|---:|---|
+| Baseline URL+HTML | Logistic Regression; 42 đặc trưng URL/HTML | 3.505 B | 0,882 | 0,875 | 0,917 | 0,926 | Phát hành |
+| A_URL_XGBoost | XGBoost; URL (18 đặc trưng) | 17.147 B | 0,838 | 0,827 | 0,833 | 0,918 | Phát hành |
+| B_URL_HTML_XGBoost | XGBoost; URL+HTML (42 đặc trưng) | 17.710 B | 0,897 | 0,890 | 0,917 | 0,936 | Phát hành |
+| D PhoBERT First + B | PhoBERT; visible text, late fusion URL+HTML | 540.024.217 B | 0,706 | 0,622 | 0,333 | 0,789 | Phát hành qua Git LFS |
+| D PhoBERT Multi + B | PhoBERT; tối đa 8 text chunks, late fusion URL+HTML | 540.024.217 B | 0,765 | 0,698 | 0,417 | 0,892 | Phát hành qua Git LFS |
+| C TF-IDF Late Fusion | XGBoost + TF-IDF/Logistic Regression; URL+HTML+text | 373.910 B | 0,897 | 0,886 | 0,833 | 0,920 | Chưa phát hành: vocabulary có chuỗi số dạng liên hệ cần data-owner rà soát |
+| E Stacking A–D | Logistic Regression trên xác suất base models | 5.313 B | 0,882 | 0,875 | 0,917 | 0,969 | Chưa phát hành: phụ thuộc C và file gốc còn kèm ma trận OOF train 243×4 |
+| Initial ALL_FEATURES | Logistic Regression; URL+HTML+DOM+text | 518.846 B | 0,941 | 0,936 | 0,917 | 0,973 | Không phát hành: DOM HTML confound hoàn toàn với PHISHING; hai bản lưu giống hệt nhau |
+
+Model PhoBERT công bố ở đây là text branch đã fine-tune; các metric D trong bảng là hệ late fusion cùng model B với trọng số 0,5/0,5. Baseline initial ALL_FEATURES chỉ là kết quả thăm dò do tín hiệu DOM bị confound, không nên so sánh như kết quả độc lập. C được giữ lại cục bộ vì vocabulary TF-IDF có các feature dạng số dài/contact-like; không có chuỗi cụ thể nào được đưa vào catalog.
+
+Hai file `model.safetensors` của D lớn hơn giới hạn file Git thông thường nên dùng Git LFS; mỗi file khoảng 540 MB. PhoBERT tokenizer assets cần cho preprocessing được lưu ở `artifacts/shared/phobert-tokenizer/` kèm license MIT của upstream. Pretrained base weights không được copy. VnCoreNLP RDRSegmenter không được đóng gói; đây là dependency GPL-3.0-or-later, có hướng dẫn cài từ upstream trong metadata và README artifacts.
+
+Model artifacts đã được load bằng dependencies trong lockfiles; PhoBERT tokenizer, hai model safetensors, XGBoost và baseline pipeline đều load được. Không chạy lại training, không fine-tune PhoBERT và không gọi prediction trên website mới. **CLI/API inference chưa được triển khai.** Các file weights có thể lưu dấu thống kê từ corpus huấn luyện; việc giữ repository Private và không phát hành raw dataset/sample-level output là một phần của phạm vi này.

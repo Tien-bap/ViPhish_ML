@@ -1,0 +1,2 @@
+artifacts/research/D_PhoBERT_First/model.safetensors filter=lfs diff=lfs merge=lfs -text
+artifacts/research/D_PhoBERT_Multi/model.safetensors filter=lfs diff=lfs merge=lfs -text

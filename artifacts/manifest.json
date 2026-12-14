@@ -1,0 +1,133 @@
+{
+  "manifest_version": 1,
+  "repository_branch": "develop",
+  "dataset_sha256": "d313bcd3fbad6934486da04ab1e54987b38e0a7a772baa29337cff166faba32f",
+  "files": [
+    {
+      "path": "artifacts/baseline/url_html_logistic_regression/metadata.json",
+      "bytes": 3298,
+      "sha256": "37056913d1b018115067af75abeee4b04a901d71244918f88aeda0db280a1104"
+    },
+    {
+      "path": "artifacts/baseline/url_html_logistic_regression/model.joblib",
+      "bytes": 3505,
+      "sha256": "563bcf48018f4bab844e7e5e25e137601b3f2a10d737bdb53b7a5de8c65034d5"
+    },
+    {
+      "path": "artifacts/catalog.json",
+      "bytes": 12912,
+      "sha256": "dc3e295549ddc27709e70de0de971b7faa6476e03bf219c397c946a26482dbbb"
+    },
+    {
+      "path": "artifacts/licenses/PhoBERT-MIT-LICENSE.txt",
+      "bytes": 1062,
+      "sha256": "7d8600c83754d8766cfb8a3e4c0133bae45069beb598b4895f761fc9dfd139b3"
+    },
+    {
+      "path": "artifacts/research/A_URL_XGBoost/metadata.json",
+      "bytes": 2505,
+      "sha256": "c2c79bef343d2812f186d883a1a2b030d72eadcdc0758361de4fc712e8e6d8a3"
+    },
+    {
+      "path": "artifacts/research/A_URL_XGBoost/model.joblib",
+      "bytes": 17147,
+      "sha256": "2cce6eeca1882ae75594630f7d367112da38143cb3f93aca1d45d92fb87342f2"
+    },
+    {
+      "path": "artifacts/research/B_URL_HTML_XGBoost/metadata.json",
+      "bytes": 3325,
+      "sha256": "3ce35e50ec90973c85ebf1b3c60ba1332bf062cf1c5629d07aa6ad808b96b452"
+    },
+    {
+      "path": "artifacts/research/B_URL_HTML_XGBoost/model.joblib",
+      "bytes": 17710,
+      "sha256": "d644674dbd5899be440bd6b5efa4bcdd28421615a90a6445ba42d72efbd48204"
+    },
+    {
+      "path": "artifacts/research/D_PhoBERT_First/config.json",
+      "bytes": 833,
+      "sha256": "2e57e7e83b2f19cb505ea4ea80a0e6ce5ccb7cd4d7719d90809ae8c26568f80c"
+    },
+    {
+      "path": "artifacts/research/D_PhoBERT_First/metadata.json",
+      "bytes": 5170,
+      "sha256": "661cb4e3080283bdbbdfb5179bd9cd674b29d452500f86de798aff2c797f8f5d"
+    },
+    {
+      "path": "artifacts/research/D_PhoBERT_First/model.safetensors",
+      "bytes": 540023384,
+      "sha256": "86baa70bd452682989c8eb05c165b385f493d4b48f7f0914de6276a8db989850"
+    },
+    {
+      "path": "artifacts/research/D_PhoBERT_Multi/config.json",
+      "bytes": 833,
+      "sha256": "2e57e7e83b2f19cb505ea4ea80a0e6ce5ccb7cd4d7719d90809ae8c26568f80c"
+    },
+    {
+      "path": "artifacts/research/D_PhoBERT_Multi/metadata.json",
+      "bytes": 5212,
+      "sha256": "dfc069bd142a513818ed616813678271796782bcf0439488954405e894f97a6f"
+    },
+    {
+      "path": "artifacts/research/D_PhoBERT_Multi/model.safetensors",
+      "bytes": 540023384,
+      "sha256": "504b5dc71275dc8b6db301835f81736f54e374f503f170937d3d894cbce04d13"
+    },
+    {
+      "path": "artifacts/shared/phobert-tokenizer/bpe.codes",
+      "bytes": 1135173,
+      "sha256": "9dfe53fb8abbddd3387da99641c36e00bee757a3679aad9cf0a7cdc4b30f6ef8"
+    },
+    {
+      "path": "artifacts/shared/phobert-tokenizer/config.json",
+      "bytes": 557,
+      "sha256": "71df79a67a65b1ee472938d0dff77297c0d77e20fef1af41e0013b1d384efb0d"
+    },
+    {
+      "path": "artifacts/shared/phobert-tokenizer/tokenization_phobert.py",
+      "bytes": 14752,
+      "sha256": "5c8e394c19c4b2d2c2e349c253b5c906a6b1c8bd852fb70588f51f536527a323"
+    },
+    {
+      "path": "artifacts/shared/phobert-tokenizer/tokenizer.json",
+      "bytes": 3132320,
+      "sha256": "70ca5afd1c45f0481a73372cc1c2b6dae7acf2f15931ba3c81e2ac044ffe63ef"
+    },
+    {
+      "path": "artifacts/shared/phobert-tokenizer/vocab.txt",
+      "bytes": 895321,
+      "sha256": "dffd7543c401fb6567253ae7c3313004532c33d062525250049c616544bad777"
+    }
+  ],
+  "external_dependencies": {
+    "name": "VnCoreNLP RDRSegmenter",
+    "version": "1.2",
+    "license": "GPL-3.0-or-later",
+    "bundled": false,
+    "upstream": "https://github.com/vncorenlp/VnCoreNLP",
+    "recorded_original_files": [
+      {
+        "path": "models/research_models/vncorenlp/VnCoreNLP-1.2.jar",
+        "bytes": 27412703,
+        "sha256": "9e2811cdbc2ddfc71d04be5dc36e185c88dcd1ad4d5d69e4ff2e1369dccf7793"
+      },
+      {
+        "path": "models/research_models/vncorenlp/models/wordsegmenter/vi-vocab",
+        "bytes": 526544,
+        "sha256": "0a47c5b55bbce163029d37730a67b9479740388695c29c106c112b815613eaa5"
+      },
+      {
+        "path": "models/research_models/vncorenlp/models/wordsegmenter/wordsegmenter.rdr",
+        "bytes": 128508,
+        "sha256": "9e62f96bd93e37a24f364238e8d8ae986fa5dad6dbc9f4eae622ab3651b7fa06"
+      }
+    ],
+    "reason_not_bundled": "Avoid redistributing GPL Java/model files with this source repository."
+  },
+  "notes": [
+    "Checksums apply to exact files listed.",
+    "Dataset, split IDs, reports and sample-level outputs are excluded.",
+    "PhoBERT tokenizer assets are included under upstream MIT; pretrained base weights are not included.",
+    "VnCoreNLP is an external GPL-3.0-or-later dependency and is not bundled."
+  ]
+}

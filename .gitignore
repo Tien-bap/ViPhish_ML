@@ -37,6 +37,10 @@ __pycache__/
 *.jpeg
 *.webp
 
+# Curated, reviewed model release package is intentionally tracked under artifacts/
+!/artifacts/
+!/artifacts/**
+
 # Local configuration and credentials
 .env
 .env.*

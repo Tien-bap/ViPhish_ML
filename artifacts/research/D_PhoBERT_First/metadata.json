@@ -1,0 +1,148 @@
+{
+  "id": "D_PhoBERT_First_LateFusion",
+  "status": "verified_for_release",
+  "artifacts": [
+    {
+      "path": "artifacts/research/D_PhoBERT_First/config.json",
+      "bytes": 833,
+      "sha256": "2e57e7e83b2f19cb505ea4ea80a0e6ce5ccb7cd4d7719d90809ae8c26568f80c"
+    },
+    {
+      "path": "artifacts/research/D_PhoBERT_First/model.safetensors",
+      "bytes": 540023384,
+      "sha256": "86baa70bd452682989c8eb05c165b385f493d4b48f7f0914de6276a8db989850"
+    }
+  ],
+  "source_artifacts": [
+    {
+      "path": "models/research_models/D_phobert_first/config.json",
+      "bytes": 833,
+      "sha256": "2e57e7e83b2f19cb505ea4ea80a0e6ce5ccb7cd4d7719d90809ae8c26568f80c"
+    },
+    {
+      "path": "models/research_models/D_phobert_first/model.safetensors",
+      "bytes": 540023384,
+      "sha256": "86baa70bd452682989c8eb05c165b385f493d4b48f7f0914de6276a8db989850"
+    }
+  ],
+  "model": {
+    "algorithm": "Fine-tuned PhoBERT-base / RobertaForSequenceClassification",
+    "input_modalities": [
+      "visible text; evaluated model late-fused with URL+HTML branch B"
+    ],
+    "text_branch": "visible_text",
+    "parameter_count": 134999810,
+    "chunking": "first chunk only",
+    "fusion_with": "artifacts/research/B_URL_HTML_XGBoost/model.joblib",
+    "fusion_weights": {
+      "B_URL_HTML_XGBoost": 0.5,
+      "PhoBERT_text": 0.5
+    }
+  },
+  "labels": {
+    "0": "SAFE",
+    "1": "PHISHING"
+  },
+  "config_labels": {
+    "0": "SAFE",
+    "1": "PHISHING"
+  },
+  "training": {
+    "dataset_sha256": "d313bcd3fbad6934486da04ab1e54987b38e0a7a772baa29337cff166faba32f",
+    "samples": 311,
+    "class_counts": {
+      "SAFE": 200,
+      "PHISHING": 111
+    },
+    "random_seed": 42,
+    "train_samples": 243,
+    "reused_holdout_samples": 68,
+    "grouped_outer_cv_folds": 2,
+    "inner_tuning_folds": 2,
+    "max_length": 256,
+    "batch_size": 2,
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "max_epochs": 2,
+    "device": "CPU",
+    "base_model_repo": "vinai/phobert-base",
+    "base_model_revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+    "base_model_license": "MIT"
+  },
+  "preprocessing": {
+    "tokenizer_directory": "artifacts/shared/phobert-tokenizer",
+    "tokenizer_files": {
+      "bpe.codes": {
+        "path": "artifacts/shared/phobert-tokenizer/bpe.codes",
+        "bytes": 1135173,
+        "sha256": "9dfe53fb8abbddd3387da99641c36e00bee757a3679aad9cf0a7cdc4b30f6ef8"
+      },
+      "config.json": {
+        "path": "artifacts/shared/phobert-tokenizer/config.json",
+        "bytes": 557,
+        "sha256": "71df79a67a65b1ee472938d0dff77297c0d77e20fef1af41e0013b1d384efb0d"
+      },
+      "tokenization_phobert.py": {
+        "path": "artifacts/shared/phobert-tokenizer/tokenization_phobert.py",
+        "bytes": 14752,
+        "sha256": "5c8e394c19c4b2d2c2e349c253b5c906a6b1c8bd852fb70588f51f536527a323"
+      },
+      "tokenizer.json": {
+        "path": "artifacts/shared/phobert-tokenizer/tokenizer.json",
+        "bytes": 3132320,
+        "sha256": "70ca5afd1c45f0481a73372cc1c2b6dae7acf2f15931ba3c81e2ac044ffe63ef"
+      },
+      "vocab.txt": {
+        "path": "artifacts/shared/phobert-tokenizer/vocab.txt",
+        "bytes": 895321,
+        "sha256": "dffd7543c401fb6567253ae7c3313004532c33d062525250049c616544bad777"
+      }
+    },
+    "word_segmenter": {
+      "name": "VnCoreNLP RDRSegmenter",
+      "version": "1.2",
+      "python_wrapper": "0.1.4",
+      "java": "21 in recorded training environment",
+      "license": "GPL-3.0-or-later",
+      "bundled": false,
+      "source": "https://github.com/vncorenlp/VnCoreNLP",
+      "required_for_raw_visible_text": true
+    }
+  },
+  "evaluation": {
+    "accuracy": 0.7058823529411765,
+    "precision_phishing": 0.6666666666666666,
+    "recall_phishing": 0.3333333333333333,
+    "f1_phishing": 0.4444444444444444,
+    "macro_f1": 0.6222222222222222,
+    "pr_auc_average_precision": 0.7893543891411176,
+    "roc_auc": 0.8863636363636362,
+    "fpr": 0.0909090909090909,
+    "cv_macro_f1_oof": 0.8085408131106209,
+    "cv_recall_phishing_oof": 0.6436781609195402,
+    "cv_pr_auc_oof": 0.8519552221453724,
+    "tn": 40,
+    "fp": 4,
+    "fn": 16,
+    "tp": 8,
+    "test_sample_count": 68
+  },
+  "dependencies": {
+    "Python": "3.14.4",
+    "torch": "2.10.0+cpu",
+    "transformers": "4.57.6",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.22.2",
+    "sentencepiece": "0.2.1",
+    "py-vncorenlp": "0.1.4",
+    "scikit-learn": "1.10.0",
+    "xgboost": "3.4.1"
+  },
+  "load_only_example": "from transformers import AutoModelForSequenceClassification; model = AutoModelForSequenceClassification.from_pretrained('artifacts/research/D_PhoBERT_First', local_files_only=True, trust_remote_code=False)",
+  "limitations": [
+    "Reported metrics are for late fusion with B; this directory contains only the PhoBERT branch.",
+    "Text segmentation requires the GPL-licensed VnCoreNLP RDRSegmenter; it is not bundled. Install upstream and verify the external hashes in artifacts/manifest.json.",
+    "No CLI/API for prediction on new samples is included.",
+    "Fine-tuned weights may encode statistical information from training; raw dataset and sample-level outputs are excluded."
+  ]
+}

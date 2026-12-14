@@ -1,0 +1,115 @@
+{
+  "id": "B_URL_HTML_XGBoost",
+  "status": "verified_for_release",
+  "artifact": {
+    "path": "artifacts/research/B_URL_HTML_XGBoost/model.joblib",
+    "bytes": 17710,
+    "sha256": "d644674dbd5899be440bd6b5efa4bcdd28421615a90a6445ba42d72efbd48204"
+  },
+  "source_artifact": {
+    "path": "models/research_models/B_URL_HTML_XGBoost.joblib",
+    "bytes": 17710,
+    "sha256": "d644674dbd5899be440bd6b5efa4bcdd28421615a90a6445ba42d72efbd48204"
+  },
+  "model": {
+    "algorithm": "XGBoost XGBClassifier",
+    "input_modalities": [
+      "URL",
+      "HTML"
+    ],
+    "feature_columns": [
+      "url_length",
+      "url_host_length",
+      "url_subdomain_count",
+      "url_dot_count",
+      "url_hyphen_count",
+      "url_digit_count",
+      "url_special_count",
+      "url_is_ip",
+      "url_https",
+      "url_query_parameter_count",
+      "url_path_depth",
+      "url_suspicious_keyword_count",
+      "url_punycode",
+      "url_entropy",
+      "url_has_at",
+      "url_has_port",
+      "url_fragment_length",
+      "url_query_length",
+      "html_length",
+      "html_tag_count",
+      "html_script_count",
+      "html_external_script_count",
+      "html_iframe_count",
+      "html_link_count",
+      "html_external_link_count",
+      "html_form_count",
+      "html_input_count",
+      "html_form_action_count",
+      "html_form_without_action_count",
+      "html_form_external_action_count",
+      "html_form_https_action_count",
+      "html_form_relative_action_count",
+      "html_password_input_count",
+      "html_hidden_input_count",
+      "html_external_resource_count",
+      "html_meta_refresh_count",
+      "html_js_redirect_count",
+      "html_inline_event_handler_count",
+      "html_obfuscation_indicator_count",
+      "html_has_password_field",
+      "html_has_login_form",
+      "html_script_text_length"
+    ],
+    "feature_count": 42,
+    "preprocessing": "SimpleImputer(strategy=median), serialized in the sklearn Pipeline."
+  },
+  "labels": {
+    "0": "SAFE",
+    "1": "PHISHING"
+  },
+  "training": {
+    "dataset_sha256": "d313bcd3fbad6934486da04ab1e54987b38e0a7a772baa29337cff166faba32f",
+    "samples": 311,
+    "class_counts": {
+      "SAFE": 200,
+      "PHISHING": 111
+    },
+    "random_seed": 42,
+    "train_samples": 243,
+    "reused_holdout_samples": 68,
+    "grouped_outer_cv_folds": 2,
+    "inner_tuning_folds": 2,
+    "threshold": 0.5
+  },
+  "evaluation": {
+    "accuracy": 0.8970588235294118,
+    "precision_phishing": 0.8148148148148148,
+    "recall_phishing": 0.9166666666666666,
+    "f1_phishing": 0.8627450980392157,
+    "macro_f1": 0.8901960784313725,
+    "pr_auc_average_precision": 0.936310889098718,
+    "roc_auc": 0.9602272727272728,
+    "fpr": 0.1136363636363636,
+    "cv_macro_f1_oof": 0.876125743415463,
+    "cv_recall_phishing_oof": 0.7931034482758621,
+    "cv_pr_auc_oof": 0.9321859003621168,
+    "tn": 39,
+    "fp": 5,
+    "fn": 2,
+    "tp": 22,
+    "test_sample_count": 68
+  },
+  "dependencies": {
+    "Python": "3.14.4",
+    "joblib": "1.6.0",
+    "scikit-learn": "1.10.0",
+    "numpy": "2.5.5",
+    "xgboost": "3.4.1"
+  },
+  "load_only_example": "import joblib; model = joblib.load('artifacts/research/B_URL_HTML_XGBoost/model.joblib')",
+  "limitations": [
+    "Metrics use the reused 68-sample holdout.",
+    "No CLI/API for prediction on new samples is included."
+  ]
+}

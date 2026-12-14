@@ -1,0 +1,110 @@
+{
+  "id": "baseline_url_html_logistic_regression",
+  "status": "verified_for_release",
+  "artifact": {
+    "path": "artifacts/baseline/url_html_logistic_regression/model.joblib",
+    "bytes": 3505,
+    "sha256": "563bcf48018f4bab844e7e5e25e137601b3f2a10d737bdb53b7a5de8c65034d5"
+  },
+  "source_artifact": {
+    "path": "models/selected_model.joblib",
+    "bytes": 3505,
+    "sha256": "563bcf48018f4bab844e7e5e25e137601b3f2a10d737bdb53b7a5de8c65034d5"
+  },
+  "model": {
+    "algorithm": "scikit-learn LogisticRegression",
+    "input_modalities": [
+      "URL",
+      "HTML"
+    ],
+    "feature_columns": [
+      "url_length",
+      "url_host_length",
+      "url_subdomain_count",
+      "url_dot_count",
+      "url_hyphen_count",
+      "url_digit_count",
+      "url_special_count",
+      "url_is_ip",
+      "url_https",
+      "url_query_parameter_count",
+      "url_path_depth",
+      "url_suspicious_keyword_count",
+      "url_punycode",
+      "url_entropy",
+      "url_has_at",
+      "url_has_port",
+      "url_fragment_length",
+      "url_query_length",
+      "html_length",
+      "html_tag_count",
+      "html_script_count",
+      "html_external_script_count",
+      "html_iframe_count",
+      "html_link_count",
+      "html_external_link_count",
+      "html_form_count",
+      "html_input_count",
+      "html_form_action_count",
+      "html_form_without_action_count",
+      "html_form_external_action_count",
+      "html_form_https_action_count",
+      "html_form_relative_action_count",
+      "html_password_input_count",
+      "html_hidden_input_count",
+      "html_external_resource_count",
+      "html_meta_refresh_count",
+      "html_js_redirect_count",
+      "html_inline_event_handler_count",
+      "html_obfuscation_indicator_count",
+      "html_has_password_field",
+      "html_has_login_form",
+      "html_script_text_length"
+    ],
+    "feature_count": 42,
+    "preprocessing": "ColumnTransformer with median imputation and StandardScaler(with_mean=False), serialized in the Pipeline."
+  },
+  "labels": {
+    "0": "SAFE",
+    "1": "PHISHING"
+  },
+  "training": {
+    "dataset_sha256": "d313bcd3fbad6934486da04ab1e54987b38e0a7a772baa29337cff166faba32f",
+    "samples": 311,
+    "class_counts": {
+      "SAFE": 200,
+      "PHISHING": 111
+    },
+    "random_seed": 42,
+    "train_samples": 243,
+    "holdout_samples": 68,
+    "grouped_cv_folds": 5,
+    "selected_model": "URL_HTML / LogisticRegression"
+  },
+  "evaluation": {
+    "accuracy": 0.8823529411764706,
+    "precision_phishing": 0.7857142857142857,
+    "recall_phishing": 0.9166666666666666,
+    "f1_phishing": 0.8461538461538461,
+    "macro_f1": 0.8754578754578755,
+    "roc_auc": 0.9071969696969696,
+    "pr_auc_average_precision": 0.9258043492306955,
+    "tn": 38,
+    "fp": 6,
+    "fn": 2,
+    "tp": 22,
+    "test_sample_count": 68
+  },
+  "dependencies": {
+    "Python": "3.14.4",
+    "joblib": "1.6.0",
+    "scikit-learn": "1.10.0",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3"
+  },
+  "load_only_example": "import joblib; model = joblib.load('artifacts/baseline/url_html_logistic_regression/model.joblib')",
+  "limitations": [
+    "No CLI/API for prediction on new samples is included.",
+    "Input feature construction must use src.features.extract.extract_features; no raw-input prediction wrapper is implemented."
+  ]
+}

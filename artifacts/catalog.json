@@ -1,0 +1,396 @@
+{
+  "summary": {
+    "implemented_estimator_types_including_dummy": 7,
+    "persisted_unique_model_artifacts_found": 8,
+    "published_model_bundles": 5,
+    "not_published_model_bundles": 3
+  },
+  "implemented_estimators": [
+    "DummyClassifier prior reference",
+    "LogisticRegression",
+    "RandomForestClassifier",
+    "LinearSVC",
+    "GradientBoostingClassifier",
+    "XGBoost XGBClassifier",
+    "PhoBERT RobertaForSequenceClassification fine-tuning"
+  ],
+  "models": [
+    {
+      "id": "baseline_url_html_logistic_regression",
+      "algorithm": "LogisticRegression",
+      "inputs": [
+        "URL",
+        "HTML"
+      ],
+      "status": "published",
+      "artifact": {
+        "path": "artifacts/baseline/url_html_logistic_regression/model.joblib",
+        "bytes": 3505,
+        "sha256": "563bcf48018f4bab844e7e5e25e137601b3f2a10d737bdb53b7a5de8c65034d5"
+      },
+      "evaluation": {
+        "accuracy": 0.8823529411764706,
+        "precision_phishing": 0.7857142857142857,
+        "recall_phishing": 0.9166666666666666,
+        "f1_phishing": 0.8461538461538461,
+        "macro_f1": 0.8754578754578755,
+        "roc_auc": 0.9071969696969696,
+        "pr_auc_average_precision": 0.9258043492306955,
+        "tn": 38,
+        "fp": 6,
+        "fn": 2,
+        "tp": 22,
+        "test_sample_count": 68
+      }
+    },
+    {
+      "id": "A_URL_XGBoost",
+      "algorithm": "XGBoost",
+      "inputs": [
+        "URL"
+      ],
+      "status": "published",
+      "artifact": {
+        "path": "artifacts/research/A_URL_XGBoost/model.joblib",
+        "bytes": 17147,
+        "sha256": "2cce6eeca1882ae75594630f7d367112da38143cb3f93aca1d45d92fb87342f2"
+      },
+      "evaluation": {
+        "accuracy": 0.8382352941176471,
+        "precision_phishing": 0.7407407407407407,
+        "recall_phishing": 0.8333333333333334,
+        "f1_phishing": 0.7843137254901961,
+        "macro_f1": 0.8274509803921568,
+        "pr_auc_average_precision": 0.9175267667115492,
+        "roc_auc": 0.9389204545454546,
+        "fpr": 0.1590909090909091,
+        "cv_macro_f1_oof": 0.873343261355175,
+        "cv_recall_phishing_oof": 0.8160919540229885,
+        "cv_pr_auc_oof": 0.912966764027822,
+        "tn": 37,
+        "fp": 7,
+        "fn": 4,
+        "tp": 20,
+        "test_sample_count": 68
+      }
+    },
+    {
+      "id": "B_URL_HTML_XGBoost",
+      "algorithm": "XGBoost",
+      "inputs": [
+        "URL",
+        "HTML"
+      ],
+      "status": "published",
+      "artifact": {
+        "path": "artifacts/research/B_URL_HTML_XGBoost/model.joblib",
+        "bytes": 17710,
+        "sha256": "d644674dbd5899be440bd6b5efa4bcdd28421615a90a6445ba42d72efbd48204"
+      },
+      "evaluation": {
+        "accuracy": 0.8970588235294118,
+        "precision_phishing": 0.8148148148148148,
+        "recall_phishing": 0.9166666666666666,
+        "f1_phishing": 0.8627450980392157,
+        "macro_f1": 0.8901960784313725,
+        "pr_auc_average_precision": 0.936310889098718,
+        "roc_auc": 0.9602272727272728,
+        "fpr": 0.1136363636363636,
+        "cv_macro_f1_oof": 0.876125743415463,
+        "cv_recall_phishing_oof": 0.7931034482758621,
+        "cv_pr_auc_oof": 0.9321859003621168,
+        "tn": 39,
+        "fp": 5,
+        "fn": 2,
+        "tp": 22,
+        "test_sample_count": 68
+      }
+    },
+    {
+      "id": "D_PhoBERT_First_LateFusion",
+      "algorithm": "PhoBERT fine-tuning + late fusion B",
+      "inputs": [
+        "URL",
+        "HTML",
+        "text"
+      ],
+      "status": "published",
+      "artifacts": [
+        {
+          "path": "artifacts/research/D_PhoBERT_First/config.json",
+          "bytes": 833,
+          "sha256": "2e57e7e83b2f19cb505ea4ea80a0e6ce5ccb7cd4d7719d90809ae8c26568f80c"
+        },
+        {
+          "path": "artifacts/research/D_PhoBERT_First/model.safetensors",
+          "bytes": 540023384,
+          "sha256": "86baa70bd452682989c8eb05c165b385f493d4b48f7f0914de6276a8db989850"
+        }
+      ],
+      "evaluation": {
+        "accuracy": 0.7058823529411765,
+        "precision_phishing": 0.6666666666666666,
+        "recall_phishing": 0.3333333333333333,
+        "f1_phishing": 0.4444444444444444,
+        "macro_f1": 0.6222222222222222,
+        "pr_auc_average_precision": 0.7893543891411176,
+        "roc_auc": 0.8863636363636362,
+        "fpr": 0.0909090909090909,
+        "cv_macro_f1_oof": 0.8085408131106209,
+        "cv_recall_phishing_oof": 0.6436781609195402,
+        "cv_pr_auc_oof": 0.8519552221453724,
+        "tn": 40,
+        "fp": 4,
+        "fn": 16,
+        "tp": 8,
+        "test_sample_count": 68
+      }
+    },
+    {
+      "id": "D_PhoBERT_Multi_LateFusion",
+      "algorithm": "PhoBERT fine-tuning + late fusion B",
+      "inputs": [
+        "URL",
+        "HTML",
+        "text"
+      ],
+      "status": "published",
+      "artifacts": [
+        {
+          "path": "artifacts/research/D_PhoBERT_Multi/config.json",
+          "bytes": 833,
+          "sha256": "2e57e7e83b2f19cb505ea4ea80a0e6ce5ccb7cd4d7719d90809ae8c26568f80c"
+        },
+        {
+          "path": "artifacts/research/D_PhoBERT_Multi/model.safetensors",
+          "bytes": 540023384,
+          "sha256": "504b5dc71275dc8b6db301835f81736f54e374f503f170937d3d894cbce04d13"
+        }
+      ],
+      "evaluation": {
+        "accuracy": 0.7647058823529411,
+        "precision_phishing": 0.8333333333333334,
+        "recall_phishing": 0.4166666666666667,
+        "f1_phishing": 0.5555555555555556,
+        "macro_f1": 0.6977777777777778,
+        "pr_auc_average_precision": 0.8919384106973832,
+        "roc_auc": 0.9422348484848484,
+        "fpr": 0.0454545454545454,
+        "cv_macro_f1_oof": 0.8237711522965351,
+        "cv_recall_phishing_oof": 0.632183908045977,
+        "cv_pr_auc_oof": 0.9025308231892506,
+        "tn": 42,
+        "fp": 2,
+        "fn": 14,
+        "tp": 10,
+        "test_sample_count": 68
+      }
+    },
+    {
+      "id": "C_TFIDF_LateFusion",
+      "algorithm": "XGBoost + TF-IDF/LogisticRegression late fusion",
+      "inputs": [
+        "URL",
+        "HTML",
+        "text"
+      ],
+      "status": "not_published_sensitive_vocabulary",
+      "source_artifact": {
+        "path": "models/research_models/C_TFIDF_LateFusion.joblib",
+        "bytes": 373910,
+        "sha256": "399bebe0204bf9db1aef7f0dd057d0f094323591f97d2a39ef78eec22fc85cab"
+      },
+      "evaluation": {
+        "accuracy": 0.8970588235294118,
+        "precision_phishing": 0.8695652173913043,
+        "recall_phishing": 0.8333333333333334,
+        "f1_phishing": 0.851063829787234,
+        "macro_f1": 0.8862060721969878,
+        "pr_auc_average_precision": 0.9201219166537904,
+        "roc_auc": 0.949810606060606,
+        "fpr": 0.0681818181818181,
+        "cv_macro_f1_oof": 0.8944774851316908,
+        "cv_recall_phishing_oof": 0.8160919540229885,
+        "cv_pr_auc_oof": 0.9227524517130758,
+        "tn": 41,
+        "fp": 3,
+        "fn": 4,
+        "tp": 20
+      },
+      "sensitive_scan_counts": {
+        "email_matches": 0,
+        "url_pattern_matches": 1,
+        "phone_like_vocabulary_features": 9,
+        "10_digit_numeric_vocabulary_features": 3
+      },
+      "reason": "The fitted visible-text vocabulary contains numeric/contact-like features; withhold pending data-owner review."
+    },
+    {
+      "id": "E_Stacking_A_to_D",
+      "algorithm": "LogisticRegression stacking",
+      "inputs": [
+        "probabilities from A/B/C/D-multi"
+      ],
+      "status": "not_published_incomplete_and_training_data_embedded",
+      "source_artifact": {
+        "path": "models/research_models/E_Stacking_A_to_D.joblib",
+        "bytes": 5313,
+        "sha256": "ea70f11ef024ee98692bf6227096b4f86c3305d4e5a5268fb0f5ff47fe58ef51"
+      },
+      "evaluation": {
+        "accuracy": 0.8823529411764706,
+        "precision_phishing": 0.7857142857142857,
+        "recall_phishing": 0.9166666666666666,
+        "f1_phishing": 0.8461538461538461,
+        "macro_f1": 0.8754578754578755,
+        "pr_auc_average_precision": 0.9692194159528744,
+        "roc_auc": 0.9791666666666666,
+        "fpr": 0.1363636363636363,
+        "tn": 38,
+        "fp": 6,
+        "fn": 2,
+        "tp": 22
+      },
+      "embedded_training_data_shape": [
+        243,
+        4
+      ],
+      "reason": "The source artifact stores training OOF probabilities and depends on C, which is withheld for vocabulary review; E is not a complete ensemble without its base models."
+    },
+    {
+      "id": "initial_ALL_FEATURES_LogisticRegression",
+      "algorithm": "LogisticRegression",
+      "inputs": [
+        "URL",
+        "HTML",
+        "DOM",
+        "text"
+      ],
+      "status": "not_published_exploratory_confounded_duplicate",
+      "source_artifacts": [
+        {
+          "path": "models/initial_run_dom_format_signal/selected_model.joblib",
+          "bytes": 518846,
+          "sha256": "e140fba3506fec833404fbb66dcd15df5ab0595e23a1506ffc4dafe868460bfb"
+        },
+        {
+          "path": "models/initial_run_linear_svc_convergence_warnings/selected_model.joblib",
+          "bytes": 518846,
+          "sha256": "e140fba3506fec833404fbb66dcd15df5ab0595e23a1506ffc4dafe868460bfb"
+        }
+      ],
+      "source_copies_have_identical_sha256": true,
+      "evaluation": {
+        "accuracy": 0.9411764705882353,
+        "precision_phishing": 0.9166666666666666,
+        "recall_phishing": 0.9166666666666666,
+        "f1_phishing": 0.9166666666666666,
+        "macro_f1": 0.9356060606060606,
+        "roc_auc": 0.9706439393939393,
+        "pr_auc_average_precision": 0.9727564102564101,
+        "test_sample_count": 68,
+        "feature_group": "ALL_FEATURES",
+        "model": "LogisticRegression"
+      },
+      "sensitive_scan_counts": {
+        "email_matches": 0,
+        "url_pattern_matches": 1,
+        "phone_like_vocabulary_features": 3,
+        "10_digit_numeric_vocabulary_features": 1
+      },
+      "reason": "DOM HTML format is perfectly confounded with PHISHING; this run is exploratory. Both saved copies are identical and its text vocabulary contains numeric/contact-like features."
+    }
+  ],
+  "external_data_and_model_sources": {
+    "dataset": {
+      "sha256": "d313bcd3fbad6934486da04ab1e54987b38e0a7a772baa29337cff166faba32f",
+      "sample_count": 311,
+      "class_counts": {
+        "SAFE": 200,
+        "PHISHING": 111
+      },
+      "archive_included": false,
+      "split_ids_or_records_included": false
+    },
+    "base_model": {
+      "repo": "vinai/phobert-base",
+      "revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+      "license": "MIT",
+      "pretrained_weights_included": false,
+      "tokenizer_assets_included": true,
+      "source": "https://huggingface.co/vinai/phobert-base"
+    },
+    "vncorenlp": {
+      "name": "VnCoreNLP RDRSegmenter",
+      "version": "1.2",
+      "license": "GPL-3.0-or-later",
+      "bundled": false,
+      "upstream": "https://github.com/vncorenlp/VnCoreNLP",
+      "recorded_original_files": [
+        {
+          "path": "models/research_models/vncorenlp/VnCoreNLP-1.2.jar",
+          "bytes": 27412703,
+          "sha256": "9e2811cdbc2ddfc71d04be5dc36e185c88dcd1ad4d5d69e4ff2e1369dccf7793"
+        },
+        {
+          "path": "models/research_models/vncorenlp/models/wordsegmenter/vi-vocab",
+          "bytes": 526544,
+          "sha256": "0a47c5b55bbce163029d37730a67b9479740388695c29c106c112b815613eaa5"
+        },
+        {
+          "path": "models/research_models/vncorenlp/models/wordsegmenter/wordsegmenter.rdr",
+          "bytes": 128508,
+          "sha256": "9e62f96bd93e37a24f364238e8d8ae986fa5dad6dbc9f4eae622ab3651b7fa06"
+        }
+      ],
+      "reason_not_bundled": "Avoid redistributing GPL Java/model files with this source repository."
+    },
+    "python_environment": {
+      "python": "3.14.4",
+      "joblib": "1.6.0",
+      "scikit-learn": "1.10.0",
+      "numpy": "2.5.5",
+      "pandas": "2.3.3",
+      "xgboost": "3.4.1",
+      "torch": "2.10.0+cpu",
+      "transformers": "4.57.6",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.22.2",
+      "sentencepiece": "0.2.1",
+      "py-vncorenlp": "0.1.4"
+    },
+    "training_configuration": {
+      "baseline": {
+        "seed": 42,
+        "holdout_target": 0.22,
+        "train_samples": 243,
+        "holdout_samples": 68,
+        "grouped_cv_folds": 5,
+        "label_mapping": {
+          "SAFE": 0,
+          "PHISHING": 1
+        }
+      },
+      "research_A_to_E": {
+        "seed": 42,
+        "outer_grouped_cv_folds": 2,
+        "inner_tuning_folds": 2,
+        "train_samples": 243,
+        "reused_holdout_samples": 68,
+        "threshold": 0.5,
+        "label_mapping": {
+          "SAFE": 0,
+          "PHISHING": 1
+        },
+        "phobert_chunk_cap": 8,
+        "phobert_epochs_max": 2
+      }
+    },
+    "release_policy": {
+      "private_repository": true,
+      "branch": "develop",
+      "no_dataset_or_sample_level_outputs": true,
+      "no_inference_cli_or_api": true
+    }
+  }
+}
