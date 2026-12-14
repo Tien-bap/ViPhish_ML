@@ -1,0 +1,212 @@
+{
+  "release_version": 1,
+  "status": "verified_for_release",
+  "dataset": {
+    "frozen_dataset_sha256": "d313bcd3fbad6934486da04ab1e54987b38e0a7a772baa29337cff166faba32f",
+    "feature_dataset_path": "datasets/features/numeric_v2.csv",
+    "feature_dataset_sha256": "b2781b11012360f4ef24734c229fefafb9009e8055d1300339cefdd44ac4530a",
+    "feature_dataset_bytes": 72999,
+    "sample_count": 311,
+    "class_counts": {
+      "SAFE": 200,
+      "PHISHING": 111
+    },
+    "feature_count": 67,
+    "feature_schema_version": 2,
+    "omitted_columns": [
+      "visible_text",
+      "dom_truncated"
+    ]
+  },
+  "label_mapping": {
+    "SAFE": 0,
+    "PHISHING": 1
+  },
+  "split": {
+    "version": "grouped_holdout_seed42_v1",
+    "seed": 42,
+    "train_samples": 243,
+    "holdout_samples": 68,
+    "grouped_cv_folds": 5,
+    "group_overlap": 0,
+    "train_groups": 202,
+    "holdout_groups": 57
+  },
+  "cross_validation": {
+    "comparison_path": "artifacts/baseline/cv_model_comparison.csv",
+    "experiment_count": 35,
+    "estimators": 5,
+    "feature_groups": 7,
+    "folds": 5,
+    "selection_uses_test_set": false,
+    "candidate_groups": [
+      "URL_ONLY",
+      "HTML_ONLY",
+      "TEXT_ONLY",
+      "URL_HTML"
+    ],
+    "selection_criterion": "Highest pooled grouped out-of-fold Macro-F1 within each estimator; ties use phishing recall then average precision."
+  },
+  "models": [
+    {
+      "id": "dummy_url_only",
+      "algorithm": "Dummy",
+      "feature_group": "URL_ONLY",
+      "feature_count": 18,
+      "artifact": {
+        "path": "artifacts/baseline/dummy_url_only/model.joblib",
+        "bytes": 2376,
+        "sha256": "22e7ff524abba1f7d8595f60a329f3932d0c6d3d67643fdb9612c5fcb9c3fa71"
+      },
+      "metadata": "artifacts/baseline/dummy_url_only/metadata.json",
+      "cv_oof": {
+        "oof_macro_f1": 0.39097744360902253,
+        "oof_recall_phishing": 0.0,
+        "oof_pr_auc_average_precision": 0.35339619266916705
+      },
+      "holdout_evaluation": {
+        "accuracy": 0.6470588235294118,
+        "precision_phishing": 0.0,
+        "recall_phishing": 0.0,
+        "f1_phishing": 0.0,
+        "macro_f1": 0.39285714285714285,
+        "roc_auc": 0.5,
+        "pr_auc_average_precision": 0.35294117647058826,
+        "tn": 44,
+        "fp": 0,
+        "fn": 24,
+        "tp": 0,
+        "test_sample_count": 68
+      },
+      "status": "verified_for_release"
+    },
+    {
+      "id": "url_html_logistic_regression",
+      "algorithm": "LogisticRegression",
+      "feature_group": "URL_HTML",
+      "feature_count": 42,
+      "artifact": {
+        "path": "artifacts/baseline/url_html_logistic_regression/model.joblib",
+        "bytes": 3505,
+        "sha256": "563bcf48018f4bab844e7e5e25e137601b3f2a10d737bdb53b7a5de8c65034d5"
+      },
+      "metadata": "artifacts/baseline/url_html_logistic_regression/metadata.json",
+      "cv_oof": {
+        "oof_macro_f1": 0.9202174230264117,
+        "oof_recall_phishing": 0.9195402298850575,
+        "oof_pr_auc_average_precision": 0.9609114250693906
+      },
+      "holdout_evaluation": {
+        "accuracy": 0.8823529411764706,
+        "precision_phishing": 0.7857142857142857,
+        "recall_phishing": 0.9166666666666666,
+        "f1_phishing": 0.8461538461538461,
+        "macro_f1": 0.8754578754578755,
+        "roc_auc": 0.9071969696969696,
+        "pr_auc_average_precision": 0.9258043492306955,
+        "tn": 38,
+        "fp": 6,
+        "fn": 2,
+        "tp": 22,
+        "test_sample_count": 68
+      },
+      "status": "verified_for_release"
+    },
+    {
+      "id": "url_only_random_forest",
+      "algorithm": "RandomForest",
+      "feature_group": "URL_ONLY",
+      "feature_count": 18,
+      "artifact": {
+        "path": "artifacts/baseline/url_only_random_forest/model.joblib",
+        "bytes": 401232,
+        "sha256": "ba2955094e9f85b44fb2d35ee54399f8260dc8765cb027b908220a905fd54aa3"
+      },
+      "metadata": "artifacts/baseline/url_only_random_forest/metadata.json",
+      "cv_oof": {
+        "oof_macro_f1": 0.8764705882352941,
+        "oof_recall_phishing": 0.8735632183908046,
+        "oof_pr_auc_average_precision": 0.9068472384267467
+      },
+      "holdout_evaluation": {
+        "accuracy": 0.8382352941176471,
+        "precision_phishing": 0.7407407407407407,
+        "recall_phishing": 0.8333333333333334,
+        "f1_phishing": 0.7843137254901961,
+        "macro_f1": 0.8274509803921568,
+        "roc_auc": 0.9289772727272727,
+        "pr_auc_average_precision": 0.904683762076235,
+        "tn": 37,
+        "fp": 7,
+        "fn": 4,
+        "tp": 20,
+        "test_sample_count": 68
+      },
+      "status": "verified_for_release"
+    },
+    {
+      "id": "url_html_linear_svm",
+      "algorithm": "LinearSVM",
+      "feature_group": "URL_HTML",
+      "feature_count": 42,
+      "artifact": {
+        "path": "artifacts/baseline/url_html_linear_svm/model.joblib",
+        "bytes": 3428,
+        "sha256": "65cdce39c9bd2dbe78165ca96a38a347ee81d545d65c4cef70825f6716777ad6"
+      },
+      "metadata": "artifacts/baseline/url_html_linear_svm/metadata.json",
+      "cv_oof": {
+        "oof_macro_f1": 0.906697383577423,
+        "oof_recall_phishing": 0.896551724137931,
+        "oof_pr_auc_average_precision": 0.9597496546605997
+      },
+      "holdout_evaluation": {
+        "accuracy": 0.8676470588235294,
+        "precision_phishing": 0.7777777777777778,
+        "recall_phishing": 0.875,
+        "f1_phishing": 0.8235294117647058,
+        "macro_f1": 0.8588235294117648,
+        "roc_auc": 0.9232954545454545,
+        "pr_auc_average_precision": 0.9304762348307429,
+        "tn": 38,
+        "fp": 6,
+        "fn": 3,
+        "tp": 21,
+        "test_sample_count": 68
+      },
+      "status": "verified_for_release"
+    },
+    {
+      "id": "url_only_gradient_boosting",
+      "algorithm": "GradientBoosting",
+      "feature_group": "URL_ONLY",
+      "feature_count": 18,
+      "artifact": {
+        "path": "artifacts/baseline/url_only_gradient_boosting/model.joblib",
+        "bytes": 24658,
+        "sha256": "997cea37fadfd87c69ddc1d7138d73d3cb5d455018a049fd78b473b94e6f3030"
+      },
+      "metadata": "artifacts/baseline/url_only_gradient_boosting/metadata.json",
+      "cv_oof": {
+        "oof_macro_f1": 0.8852941176470588,
+        "oof_recall_phishing": 0.8850574712643678,
+        "oof_pr_auc_average_precision": 0.9167293344651699
+      },
+      "holdout_evaluation": {
+        "accuracy": 0.8529411764705882,
+        "precision_phishing": 0.7916666666666666,
+        "recall_phishing": 0.7916666666666666,
+        "f1_phishing": 0.7916666666666666,
+        "macro_f1": 0.8390151515151515,
+        "roc_auc": 0.9341856060606061,
+        "pr_auc_average_precision": 0.9198946229209386,
+        "tn": 39,
+        "fp": 5,
+        "fn": 5,
+        "tp": 19,
+        "test_sample_count": 68
+      },
+      "status": "verified_for_release"
+    }
+  ]
+}

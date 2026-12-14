@@ -1,8 +1,75 @@
 # Model artifacts
 
-Thư mục này chứa các model artifacts đã được duyệt để chia sẻ nội bộ trên repository Private. Các đường dẫn dưới đây thuộc branch `develop`.
+The artifacts below are approved for this private repository. The frozen
+dataset archive, raw HTML/DOM/screenshots/visible text, and per-sample prediction
+reports are excluded. Model and dataset checksums are listed in
+[`manifest.json`](manifest.json) and [`SHA256SUMS`](SHA256SUMS).
 
-## Tải và xác minh
+## Five independent baseline models
+
+Each bundle contains a fitted scikit-learn Pipeline and `metadata.json`.
+Imputation and scaling are serialized with the estimator. Every final model
+was fit on the same 243-row training partition. Feature groups were selected
+from grouped CV on training data; the fixed 68-row holdout was not used for
+selection or preprocessing.
+
+| Model | Feature group | Features | Path |
+|---|---|---:|---|
+| Dummy prior | URL_ONLY | 18 | `baseline/dummy_url_only/` |
+| Logistic Regression | URL_HTML | 42 | `baseline/url_html_logistic_regression/` |
+| Random Forest | URL_ONLY | 18 | `baseline/url_only_random_forest/` |
+| Linear SVM | URL_HTML | 42 | `baseline/url_html_linear_svm/` |
+| Gradient Boosting | URL_ONLY | 18 | `baseline/url_only_gradient_boosting/` |
+
+[`baseline/metadata.json`](baseline/metadata.json) summarizes all five bundles.
+[`baseline/cv_model_comparison.csv`](baseline/cv_model_comparison.csv) preserves
+the aggregate metrics for the original 35 estimator/group combinations. DOM
+groups remain marked exploratory because DOM source format is confounded with
+the label. The per-model metadata records the CV selection score, complete
+feature ordering, estimator parameters, split version, environment versions,
+holdout metrics, size and SHA-256.
+
+Load each trained pipeline without running prediction:
+
+```python
+import joblib
+
+model_paths = {
+    "dummy": "artifacts/baseline/dummy_url_only/model.joblib",
+    "logistic_regression": "artifacts/baseline/url_html_logistic_regression/model.joblib",
+    "random_forest": "artifacts/baseline/url_only_random_forest/model.joblib",
+    "linear_svm": "artifacts/baseline/url_html_linear_svm/model.joblib",
+    "gradient_boosting": "artifacts/baseline/url_only_gradient_boosting/model.joblib",
+}
+models = {name: joblib.load(path) for name, path in model_paths.items()}
+```
+
+The 42 URL_HTML columns come from the URL and HTML prefixes in
+`datasets/features/numeric_v2.csv`; the URL_ONLY models use its 18 URL columns.
+This release does not include a raw-input or website inference wrapper.
+
+## Curated feature dataset
+
+The 311-row, 67-feature numeric dataset is in
+[`../datasets/features/numeric_v2.csv`](../datasets/features/numeric_v2.csv),
+with schema, label mapping, split and provenance in
+[`../datasets/metadata/numeric_v2.json`](../datasets/metadata/numeric_v2.json).
+Its SHA-256 is
+`b2781b11012360f4ef24734c229fefafb9009e8055d1300339cefdd44ac4530a`.
+
+The table preserves sample IDs, labels, an opaque leakage-group token and the
+fixed train/holdout assignment. It includes URL, HTML, DOM and scalar text
+features, but no raw page content. Raw `visible_text` was withheld after a
+safety scan found contact-like strings. `dom_truncated` was withheld because
+its missingness exposes source format and is confounded with the label. The
+TEXT_ONLY TF-IDF and DOM-containing historical groups therefore cannot be
+reconstructed from the released table. Their original aggregate CV rows remain
+in the comparison file, clearly marked as exploratory or incomplete.
+
+## Verify and download
+
+Users need read access to the private repository. Git LFS is needed for the two
+PhoBERT checkpoints.
 
 ```bash
 git lfs install
@@ -12,78 +79,57 @@ git lfs pull
 sha256sum -c artifacts/SHA256SUMS
 ```
 
-Người dùng cần quyền đọc repository. Hai checkpoint PhoBERT được lấy qua Git LFS; file Git LFS pointer sẽ không thay thế được model weights nếu chưa tải LFS objects.
+The baseline model and feature files are small enough for ordinary Git. Only
+the two roughly 540 MB PhoBERT weights use Git LFS.
 
-## Nội dung
+## Rebuild the five selected baselines
 
-```text
-artifacts/
-  baseline/url_html_logistic_regression/
-    model.joblib
-    metadata.json
-  research/
-    A_URL_XGBoost/model.joblib
-    B_URL_HTML_XGBoost/model.joblib
-    D_PhoBERT_First/{config.json,model.safetensors,metadata.json}
-    D_PhoBERT_Multi/{config.json,model.safetensors,metadata.json}
-  shared/phobert-tokenizer/       tokenizer, BPE codes, vocab và config
-  licenses/PhoBERT-MIT-LICENSE.txt
-  catalog.json                    catalog cả model đã và chưa phát hành
-  manifest.json                   metadata và SHA-256
-  SHA256SUMS
-```
-
-`joblib` pipelines có preprocessing đã fit. Baseline cần các 42 cột URL/HTML do `src.features.extract.extract_features` tạo. A cần 18 cột `url_*`; B cần 42 cột `url_*` và `html_*`. Model D cần visible text đã chuẩn hóa, phân đoạn VnCoreNLP và tokenizer assets. D file chỉ chứa PhoBERT text branch; để khớp metric trong catalog phải ghép với model B theo trọng số 0,5/0,5. Label mapping của mọi classifier là `0=SAFE`, `1=PHISHING`.
-
-## Load model (không chạy prediction)
-
-Dependencies baseline được ghim trong `requirements-lock.txt`; research trong `requirements-research-lock.txt`/`requirements-research.txt`. Python và các package version cụ thể được ghi trong từng `metadata.json`.
-
-```python
-import joblib
-
-baseline = joblib.load(
-    "artifacts/baseline/url_html_logistic_regression/model.joblib"
-)
-xgb_url = joblib.load("artifacts/research/A_URL_XGBoost/model.joblib")
-xgb_url_html = joblib.load("artifacts/research/B_URL_HTML_XGBoost/model.joblib")
-```
-
-Load PhoBERT bằng Transformers và tokenizer đã phát hành:
-
-```python
-from transformers import AutoModelForSequenceClassification, AutoTokenizer
-
-tokenizer = AutoTokenizer.from_pretrained(
-    "artifacts/shared/phobert-tokenizer",
-    use_fast=False,
-    trust_remote_code=False,
-    local_files_only=True,
-)
-phobert = AutoModelForSequenceClassification.from_pretrained(
-    "artifacts/research/D_PhoBERT_Multi",
-    local_files_only=True,
-    trust_remote_code=False,
-)
-```
-
-Các ví dụ chỉ xác nhận cách load artifact. Repository hiện chưa có CLI/API inference hoặc wrapper nhận URL/HTML/text thô.
-
-## Dependency preprocessing ngoài repository
-
-Training PhoBERT dùng VnCoreNLP RDRSegmenter 1.2 qua `py-vncorenlp`; môi trường chạy ghi nhận Java 21. VnCoreNLP được cài riêng để giữ dependency GPL-3.0-or-later tách khỏi gói này. Metadata ghi hash của các file đã dùng; downloader upstream hiện thời có thể trả về phiên bản khác. Hãy đối chiếu SHA-256 trong `manifest.json` trước khi dùng để tái lập. Ví dụ dùng thư mục output mà `.gitignore` loại khỏi Git:
+Use the curated dataset and the already-selected feature group for each model:
 
 ```bash
-mkdir -p models/research_models/vncorenlp
-.venv/bin/python -c "import py_vncorenlp; py_vncorenlp.download_model(save_dir='models/research_models/vncorenlp')"
+.venv/bin/python -m pip install -r requirements-lock.txt
+.venv/bin/python -m src.retrain_baselines --output models/retrained_baseline
 ```
 
-Tokenizer và PhoBERT weights xuất phát từ [`vinai/phobert-base`](https://huggingface.co/vinai/phobert-base) revision `01daacda68afe13d83023d16ec647239e344a1e6`. Tokenizer assets trong thư mục này kèm license MIT của PhoBERT. Pretrained base weights không được phát hành lại; model D đã fine-tune có weights riêng. VnCoreNLP có license GPL-3.0-or-later; hãy tuân thủ giấy phép khi tải và dùng dependency đó.
+This command trains the five fixed pipelines and writes separate joblib and
+metadata files under the ignored `models/` directory. It does not rerun the 35
+CV experiments or use the holdout for fitting or selection. The optional
+`--evaluate-holdout` flag calculates metrics on the fixed holdout; do not use
+those metrics to tune or select models. The command is training support, not
+an inference CLI/API.
 
-## Model chưa phát hành
+To rerun the original full baseline experiment from the separately authorized
+Frozen Dataset ZIP, see the `src.cli train` instructions in the repository
+README. That run performs all 35 CV comparisons and is not required to load or
+rebuild the five release bundles.
 
-- `C_TFIDF_LateFusion`: model thật đã train, nhưng vocabulary serialized có feature dạng số/contact-like; giữ ngoài repository đến khi data owner rà soát.
-- `E_Stacking_A_to_D`: source joblib chứa ma trận xác suất OOF huấn luyện 243×4 và cần model C; không đóng gói thành model hoàn chỉnh.
-- Initial `ALL_FEATURES` Logistic Regression: hai path nguồn có cùng SHA-256; dùng DOM HTML có confound trực tiếp với lớp PHISHING và vocabulary text có numeric/contact-like features. Chỉ giữ trong catalog ở trạng thái thăm dò.
+## Other published model artifacts
 
-Dataset ZIP, database, split IDs, reports, predictions theo sample, website HTML/DOM, PhoBERT base checkpoint và toàn bộ checkpoint VnCoreNLP không nằm trong thư mục phát hành.
+```text
+artifacts/research/
+  A_URL_XGBoost/{model.joblib,metadata.json}
+  B_URL_HTML_XGBoost/{model.joblib,metadata.json}
+  D_PhoBERT_First/{config.json,model.safetensors,metadata.json}
+  D_PhoBERT_Multi/{config.json,model.safetensors,metadata.json}
+artifacts/shared/phobert-tokenizer/  tokenizer, BPE codes, vocabulary, config
+artifacts/licenses/PhoBERT-MIT-LICENSE.txt
+artifacts/catalog.json               published and withheld model inventory
+artifacts/manifest.json               sizes, SHA-256 and provenance
+```
+
+The published A and B joblib pipelines include fitted preprocessing. PhoBERT
+files are text branches; the D metrics in the catalog are for late fusion with
+model B at 0.5/0.5. Pretrained PhoBERT base weights are not included. VnCoreNLP
+RDRSegmenter 1.2 is an external GPL-3.0-or-later dependency and is not bundled.
+
+## Withheld artifacts
+
+- `C_TFIDF_LateFusion`: its fitted vocabulary contains numeric/contact-like
+  features and remains local pending data-owner review.
+- `E_Stacking_A_to_D`: the source file includes 243×4 OOF training values and
+  depends on withheld C.
+- The initial ALL_FEATURES baseline: DOM format is confounded with PHISHING;
+  its duplicate saved files have identical checksums.
+
+The repository remains private. The feature dataset is derived content and
+does not substitute for authorization to access the original dataset.

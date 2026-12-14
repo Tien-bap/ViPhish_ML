@@ -1,9 +1,10 @@
 {
   "summary": {
     "implemented_estimator_types_including_dummy": 7,
-    "persisted_unique_model_artifacts_found": 8,
-    "published_model_bundles": 5,
-    "not_published_model_bundles": 3
+    "persisted_unique_model_artifacts_found": 12,
+    "published_model_bundles": 9,
+    "not_published_model_bundles": 3,
+    "baseline_model_bundles": 5
   },
   "implemented_estimators": [
     "DummyClassifier prior reference",
@@ -16,17 +17,61 @@
   ],
   "models": [
     {
+      "id": "baseline_dummy_url_only",
+      "algorithm": "Dummy",
+      "inputs": [
+        "URL"
+      ],
+      "feature_group": "URL_ONLY",
+      "feature_count": 18,
+      "status": "published",
+      "artifact": {
+        "path": "artifacts/baseline/dummy_url_only/model.joblib",
+        "bytes": 2376,
+        "sha256": "22e7ff524abba1f7d8595f60a329f3932d0c6d3d67643fdb9612c5fcb9c3fa71"
+      },
+      "metadata": "artifacts/baseline/dummy_url_only/metadata.json",
+      "cv_selection": {
+        "oof_macro_f1": 0.39097744360902253,
+        "oof_recall_phishing": 0.0,
+        "oof_pr_auc_average_precision": 0.35339619266916705
+      },
+      "evaluation": {
+        "accuracy": 0.6470588235294118,
+        "precision_phishing": 0.0,
+        "recall_phishing": 0.0,
+        "f1_phishing": 0.0,
+        "macro_f1": 0.39285714285714285,
+        "roc_auc": 0.5,
+        "pr_auc_average_precision": 0.35294117647058826,
+        "tn": 44,
+        "fp": 0,
+        "fn": 24,
+        "tp": 0,
+        "test_sample_count": 68
+      },
+      "selection_test_set_used": false
+    },
+    {
       "id": "baseline_url_html_logistic_regression",
       "algorithm": "LogisticRegression",
       "inputs": [
         "URL",
         "HTML"
       ],
+      "feature_group": "URL_HTML",
+      "feature_count": 42,
       "status": "published",
       "artifact": {
         "path": "artifacts/baseline/url_html_logistic_regression/model.joblib",
         "bytes": 3505,
         "sha256": "563bcf48018f4bab844e7e5e25e137601b3f2a10d737bdb53b7a5de8c65034d5"
+      },
+      "metadata": "artifacts/baseline/url_html_logistic_regression/metadata.json",
+      "cv_selection": {
+        "oof_macro_f1": 0.9202174230264117,
+        "oof_recall_phishing": 0.9195402298850575,
+        "oof_pr_auc_average_precision": 0.9609114250693906
       },
       "evaluation": {
         "accuracy": 0.8823529411764706,
@@ -41,7 +86,117 @@
         "fn": 2,
         "tp": 22,
         "test_sample_count": 68
-      }
+      },
+      "selection_test_set_used": false
+    },
+    {
+      "id": "baseline_url_only_random_forest",
+      "algorithm": "RandomForest",
+      "inputs": [
+        "URL"
+      ],
+      "feature_group": "URL_ONLY",
+      "feature_count": 18,
+      "status": "published",
+      "artifact": {
+        "path": "artifacts/baseline/url_only_random_forest/model.joblib",
+        "bytes": 401232,
+        "sha256": "ba2955094e9f85b44fb2d35ee54399f8260dc8765cb027b908220a905fd54aa3"
+      },
+      "metadata": "artifacts/baseline/url_only_random_forest/metadata.json",
+      "cv_selection": {
+        "oof_macro_f1": 0.8764705882352941,
+        "oof_recall_phishing": 0.8735632183908046,
+        "oof_pr_auc_average_precision": 0.9068472384267467
+      },
+      "evaluation": {
+        "accuracy": 0.8382352941176471,
+        "precision_phishing": 0.7407407407407407,
+        "recall_phishing": 0.8333333333333334,
+        "f1_phishing": 0.7843137254901961,
+        "macro_f1": 0.8274509803921568,
+        "roc_auc": 0.9289772727272727,
+        "pr_auc_average_precision": 0.904683762076235,
+        "tn": 37,
+        "fp": 7,
+        "fn": 4,
+        "tp": 20,
+        "test_sample_count": 68
+      },
+      "selection_test_set_used": false
+    },
+    {
+      "id": "baseline_url_html_linear_svm",
+      "algorithm": "LinearSVM",
+      "inputs": [
+        "URL",
+        "HTML"
+      ],
+      "feature_group": "URL_HTML",
+      "feature_count": 42,
+      "status": "published",
+      "artifact": {
+        "path": "artifacts/baseline/url_html_linear_svm/model.joblib",
+        "bytes": 3428,
+        "sha256": "65cdce39c9bd2dbe78165ca96a38a347ee81d545d65c4cef70825f6716777ad6"
+      },
+      "metadata": "artifacts/baseline/url_html_linear_svm/metadata.json",
+      "cv_selection": {
+        "oof_macro_f1": 0.906697383577423,
+        "oof_recall_phishing": 0.896551724137931,
+        "oof_pr_auc_average_precision": 0.9597496546605997
+      },
+      "evaluation": {
+        "accuracy": 0.8676470588235294,
+        "precision_phishing": 0.7777777777777778,
+        "recall_phishing": 0.875,
+        "f1_phishing": 0.8235294117647058,
+        "macro_f1": 0.8588235294117648,
+        "roc_auc": 0.9232954545454545,
+        "pr_auc_average_precision": 0.9304762348307429,
+        "tn": 38,
+        "fp": 6,
+        "fn": 3,
+        "tp": 21,
+        "test_sample_count": 68
+      },
+      "selection_test_set_used": false
+    },
+    {
+      "id": "baseline_url_only_gradient_boosting",
+      "algorithm": "GradientBoosting",
+      "inputs": [
+        "URL"
+      ],
+      "feature_group": "URL_ONLY",
+      "feature_count": 18,
+      "status": "published",
+      "artifact": {
+        "path": "artifacts/baseline/url_only_gradient_boosting/model.joblib",
+        "bytes": 24658,
+        "sha256": "997cea37fadfd87c69ddc1d7138d73d3cb5d455018a049fd78b473b94e6f3030"
+      },
+      "metadata": "artifacts/baseline/url_only_gradient_boosting/metadata.json",
+      "cv_selection": {
+        "oof_macro_f1": 0.8852941176470588,
+        "oof_recall_phishing": 0.8850574712643678,
+        "oof_pr_auc_average_precision": 0.9167293344651699
+      },
+      "evaluation": {
+        "accuracy": 0.8529411764705882,
+        "precision_phishing": 0.7916666666666666,
+        "recall_phishing": 0.7916666666666666,
+        "f1_phishing": 0.7916666666666666,
+        "macro_f1": 0.8390151515151515,
+        "roc_auc": 0.9341856060606061,
+        "pr_auc_average_precision": 0.9198946229209386,
+        "tn": 39,
+        "fp": 5,
+        "fn": 5,
+        "tp": 19,
+        "test_sample_count": 68
+      },
+      "selection_test_set_used": false
     },
     {
       "id": "A_URL_XGBoost",
@@ -310,7 +465,22 @@
         "PHISHING": 111
       },
       "archive_included": false,
-      "split_ids_or_records_included": false
+      "split_ids_or_records_included": false,
+      "feature_release": {
+        "path": "datasets/features/numeric_v2.csv",
+        "metadata": "datasets/metadata/numeric_v2.json",
+        "sha256": "b2781b11012360f4ef24734c229fefafb9009e8055d1300339cefdd44ac4530a",
+        "bytes": 72999,
+        "sample_count": 311,
+        "feature_count": 67,
+        "class_counts": {
+          "SAFE": 200,
+          "PHISHING": 111
+        },
+        "raw_visible_text_included": false,
+        "dom_truncated_included": false,
+        "leakage_group_tokens_included": true
+      }
     },
     "base_model": {
       "repo": "vinai/phobert-base",
@@ -389,8 +559,18 @@
     "release_policy": {
       "private_repository": true,
       "branch": "develop",
-      "no_dataset_or_sample_level_outputs": true,
-      "no_inference_cli_or_api": true
+      "no_inference_cli_or_api": true,
+      "curated_numeric_feature_dataset_included": true,
+      "raw_dataset_and_sample_level_predictions_excluded": true
     }
-  }
+  },
+  "notes": [
+    "Checksums apply to exact files listed in artifacts/manifest.json and artifacts/SHA256SUMS.",
+    "The frozen dataset archive, raw HTML/DOM/screenshots/visible text, split ID lists and per-sample prediction reports are excluded.",
+    "The approved numeric feature table contains sample IDs, labels, train/holdout markers, opaque leakage-group tokens and 67 safe scalar features.",
+    "The visible_text field was withheld after detecting URL, email and phone-like strings; dom_truncated was withheld because its missingness is confounded with label.",
+    "The aggregate 35-row baseline grouped-CV comparison is retained. DOM-containing and full text TF-IDF groups are marked exploratory or unavailable from the safe release table.",
+    "PhoBERT tokenizer assets are included under upstream MIT; pretrained base weights are not included.",
+    "VnCoreNLP is an external GPL-3.0-or-later dependency and is not bundled."
+  ]
 }

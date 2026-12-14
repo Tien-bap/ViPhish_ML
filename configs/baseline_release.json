@@ -1,0 +1,83 @@
+{
+  "configuration_version": 1,
+  "dataset_schema_version": 2,
+  "dataset_sha256": "d313bcd3fbad6934486da04ab1e54987b38e0a7a772baa29337cff166faba32f",
+  "feature_dataset": "datasets/features/numeric_v2.csv",
+  "feature_metadata": "datasets/metadata/numeric_v2.json",
+  "split": {
+    "version": "grouped_holdout_seed42_v1",
+    "seed": 42,
+    "train_samples": 243,
+    "holdout_samples": 68,
+    "grouped_cv_folds": 5,
+    "group_overlap": 0
+  },
+  "selection": {
+    "source": "artifacts/baseline/cv_model_comparison.csv",
+    "candidate_groups": ["URL_ONLY", "HTML_ONLY", "TEXT_ONLY", "URL_HTML"],
+    "criterion": "Highest pooled grouped out-of-fold Macro-F1 within each estimator; ties use phishing recall then average precision.",
+    "test_set_used_for_selection": false,
+    "excluded_groups": {
+      "DOM_ONLY": "Exploratory only: DOM format is confounded with label in this dataset.",
+      "URL_HTML_DOM": "Exploratory only: DOM format is confounded with label in this dataset.",
+      "ALL_FEATURES": "Exploratory only: DOM format is confounded with label in this dataset."
+    }
+  },
+  "random_seed": 42,
+  "label_mapping": {
+    "SAFE": 0,
+    "PHISHING": 1
+  },
+  "models": [
+    {
+      "id": "dummy_url_only",
+      "algorithm": "Dummy",
+      "feature_group": "URL_ONLY",
+      "cv_selection": {
+        "oof_macro_f1": 0.39097744360902253,
+        "oof_recall_phishing": 0.0,
+        "oof_pr_auc_average_precision": 0.35339619266916705
+      }
+    },
+    {
+      "id": "url_html_logistic_regression",
+      "algorithm": "LogisticRegression",
+      "feature_group": "URL_HTML",
+      "cv_selection": {
+        "oof_macro_f1": 0.9202174230264117,
+        "oof_recall_phishing": 0.9195402298850575,
+        "oof_pr_auc_average_precision": 0.9609114250693906
+      }
+    },
+    {
+      "id": "url_only_random_forest",
+      "algorithm": "RandomForest",
+      "feature_group": "URL_ONLY",
+      "cv_selection": {
+        "oof_macro_f1": 0.8764705882352941,
+        "oof_recall_phishing": 0.8735632183908046,
+        "oof_pr_auc_average_precision": 0.9068472384267467
+      }
+    },
+    {
+      "id": "url_html_linear_svm",
+      "algorithm": "LinearSVM",
+      "feature_group": "URL_HTML",
+      "cv_selection": {
+        "oof_macro_f1": 0.906697383577423,
+        "oof_recall_phishing": 0.896551724137931,
+        "oof_pr_auc_average_precision": 0.9597496546605997
+      }
+    },
+    {
+      "id": "url_only_gradient_boosting",
+      "algorithm": "GradientBoosting",
+      "feature_group": "URL_ONLY",
+      "cv_selection": {
+        "oof_macro_f1": 0.8852941176470588,
+        "oof_recall_phishing": 0.8850574712643678,
+        "oof_pr_auc_average_precision": 0.9167293344651699
+      }
+    }
+  ]
+}

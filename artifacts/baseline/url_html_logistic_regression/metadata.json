@@ -13,6 +13,7 @@
   },
   "model": {
     "algorithm": "scikit-learn LogisticRegression",
+    "feature_group": "URL_HTML",
     "input_modalities": [
       "URL",
       "HTML"
@@ -62,7 +63,67 @@
       "html_script_text_length"
     ],
     "feature_count": 42,
-    "preprocessing": "ColumnTransformer with median imputation and StandardScaler(with_mean=False), serialized in the Pipeline."
+    "preprocessing": "ColumnTransformer with median imputation and StandardScaler(with_mean=False), serialized in the Pipeline.",
+    "sample_weighting": null,
+    "estimator_parameters": {
+      "C": "deprecated",
+      "alpha": 1.0,
+      "class_weight": "balanced",
+      "dual": "deprecated",
+      "fit_intercept": true,
+      "intercept_scaling": "deprecated",
+      "l1_ratio": 0.0,
+      "max_iter": 2500,
+      "random_state": 42,
+      "solver": "auto",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "preprocessing_feature_names": [
+      "numeric__url_length",
+      "numeric__url_host_length",
+      "numeric__url_subdomain_count",
+      "numeric__url_dot_count",
+      "numeric__url_hyphen_count",
+      "numeric__url_digit_count",
+      "numeric__url_special_count",
+      "numeric__url_is_ip",
+      "numeric__url_https",
+      "numeric__url_query_parameter_count",
+      "numeric__url_path_depth",
+      "numeric__url_suspicious_keyword_count",
+      "numeric__url_punycode",
+      "numeric__url_entropy",
+      "numeric__url_has_at",
+      "numeric__url_has_port",
+      "numeric__url_fragment_length",
+      "numeric__url_query_length",
+      "numeric__html_length",
+      "numeric__html_tag_count",
+      "numeric__html_script_count",
+      "numeric__html_external_script_count",
+      "numeric__html_iframe_count",
+      "numeric__html_link_count",
+      "numeric__html_external_link_count",
+      "numeric__html_form_count",
+      "numeric__html_input_count",
+      "numeric__html_form_action_count",
+      "numeric__html_form_without_action_count",
+      "numeric__html_form_external_action_count",
+      "numeric__html_form_https_action_count",
+      "numeric__html_form_relative_action_count",
+      "numeric__html_password_input_count",
+      "numeric__html_hidden_input_count",
+      "numeric__html_external_resource_count",
+      "numeric__html_meta_refresh_count",
+      "numeric__html_js_redirect_count",
+      "numeric__html_inline_event_handler_count",
+      "numeric__html_obfuscation_indicator_count",
+      "numeric__html_has_password_field",
+      "numeric__html_has_login_form",
+      "numeric__html_script_text_length"
+    ]
   },
   "labels": {
     "0": "SAFE",
@@ -70,16 +131,39 @@
   },
   "training": {
     "dataset_sha256": "d313bcd3fbad6934486da04ab1e54987b38e0a7a772baa29337cff166faba32f",
+    "feature_dataset_sha256": "b2781b11012360f4ef24734c229fefafb9009e8055d1300339cefdd44ac4530a",
+    "feature_schema_version": 2,
     "samples": 311,
     "class_counts": {
       "SAFE": 200,
       "PHISHING": 111
     },
     "random_seed": 42,
+    "split_version": "grouped_holdout_seed42_v1",
     "train_samples": 243,
     "holdout_samples": 68,
     "grouped_cv_folds": 5,
-    "selected_model": "URL_HTML / LogisticRegression"
+    "selected_model": "URL_HTML / LogisticRegression",
+    "train_groups": 202,
+    "holdout_groups": 57,
+    "group_overlap": 0,
+    "fit_scope": "train partition only; holdout is not used for fitting or selection"
+  },
+  "selection": {
+    "criterion": "Highest pooled grouped out-of-fold Macro-F1 within each estimator; ties use phishing recall then average precision.",
+    "candidate_groups": [
+      "URL_ONLY",
+      "HTML_ONLY",
+      "TEXT_ONLY",
+      "URL_HTML"
+    ],
+    "test_set_used_for_selection": false,
+    "cv_oof": {
+      "oof_macro_f1": 0.9202174230264117,
+      "oof_recall_phishing": 0.9195402298850575,
+      "oof_pr_auc_average_precision": 0.9609114250693906
+    },
+    "cv_source": "artifacts/baseline/cv_model_comparison.csv"
   },
   "evaluation": {
     "accuracy": 0.8823529411764706,

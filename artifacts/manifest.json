@@ -1,12 +1,47 @@
 {
-  "manifest_version": 1,
+  "manifest_version": 2,
   "repository_branch": "develop",
   "dataset_sha256": "d313bcd3fbad6934486da04ab1e54987b38e0a7a772baa29337cff166faba32f",
   "files": [
     {
+      "path": "artifacts/README.md",
+      "bytes": 6122,
+      "sha256": "ba85cb76d7b70ae971dee7c618cd33507eb6bcd127cedb7c015290a515049351"
+    },
+    {
+      "path": "artifacts/baseline/cv_model_comparison.csv",
+      "bytes": 9761,
+      "sha256": "a9a899c5685e27c4e09c2c212bad75cd4ed9f3d1ec064abf522ca87865d0c027"
+    },
+    {
+      "path": "artifacts/baseline/dummy_url_only/metadata.json",
+      "bytes": 3421,
+      "sha256": "b213e158ef893ab24402d0d0c9e63fb448c72932c34022bc72c450a0568bd5b5"
+    },
+    {
+      "path": "artifacts/baseline/dummy_url_only/model.joblib",
+      "bytes": 2376,
+      "sha256": "22e7ff524abba1f7d8595f60a329f3932d0c6d3d67643fdb9612c5fcb9c3fa71"
+    },
+    {
+      "path": "artifacts/baseline/metadata.json",
+      "bytes": 6865,
+      "sha256": "cec453c9c340c06353489cd3053bbf9160cccbb274b8fff9a892db1f59cf3c8f"
+    },
+    {
+      "path": "artifacts/baseline/url_html_linear_svm/metadata.json",
+      "bytes": 5500,
+      "sha256": "a978252e3c54d9f1f96e603792910a85221d12717a241670dc34dae3ac40922c"
+    },
+    {
+      "path": "artifacts/baseline/url_html_linear_svm/model.joblib",
+      "bytes": 3428,
+      "sha256": "65cdce39c9bd2dbe78165ca96a38a347ee81d545d65c4cef70825f6716777ad6"
+    },
+    {
       "path": "artifacts/baseline/url_html_logistic_regression/metadata.json",
-      "bytes": 3298,
-      "sha256": "37056913d1b018115067af75abeee4b04a901d71244918f88aeda0db280a1104"
+      "bytes": 6278,
+      "sha256": "ee11719c808610d52bf2e34fc2033c260e4dcdefb5c71ec2d458d8129cdd1add"
     },
     {
       "path": "artifacts/baseline/url_html_logistic_regression/model.joblib",
@@ -14,9 +49,29 @@
       "sha256": "563bcf48018f4bab844e7e5e25e137601b3f2a10d737bdb53b7a5de8c65034d5"
     },
     {
+      "path": "artifacts/baseline/url_only_gradient_boosting/metadata.json",
+      "bytes": 4048,
+      "sha256": "17666cbb1662d6c899e0c9a6e08fa83cbb7193188dc43fbb2eeccd0447ba923a"
+    },
+    {
+      "path": "artifacts/baseline/url_only_gradient_boosting/model.joblib",
+      "bytes": 24658,
+      "sha256": "997cea37fadfd87c69ddc1d7138d73d3cb5d455018a049fd78b473b94e6f3030"
+    },
+    {
+      "path": "artifacts/baseline/url_only_random_forest/metadata.json",
+      "bytes": 4005,
+      "sha256": "d9790196424a77a643f88c32a215f6dee1f7da1961092eb793ea93978c810bb4"
+    },
+    {
+      "path": "artifacts/baseline/url_only_random_forest/model.joblib",
+      "bytes": 401232,
+      "sha256": "ba2955094e9f85b44fb2d35ee54399f8260dc8765cb027b908220a905fd54aa3"
+    },
+    {
       "path": "artifacts/catalog.json",
-      "bytes": 12912,
-      "sha256": "dc3e295549ddc27709e70de0de971b7faa6476e03bf219c397c946a26482dbbb"
+      "bytes": 19523,
+      "sha256": "27af9f63d69ca88c434d9c1504bbe2c5958b5ef4e18cae686677d16ce6c3c353"
     },
     {
       "path": "artifacts/licenses/PhoBERT-MIT-LICENSE.txt",
@@ -97,6 +152,21 @@
       "path": "artifacts/shared/phobert-tokenizer/vocab.txt",
       "bytes": 895321,
       "sha256": "dffd7543c401fb6567253ae7c3313004532c33d062525250049c616544bad777"
+    },
+    {
+      "path": "datasets/README.md",
+      "bytes": 2110,
+      "sha256": "1804615f2504e0766d927dffb16de0fb6e02fee8012525f81299deda00148891"
+    },
+    {
+      "path": "datasets/features/numeric_v2.csv",
+      "bytes": 72999,
+      "sha256": "b2781b11012360f4ef24734c229fefafb9009e8055d1300339cefdd44ac4530a"
+    },
+    {
+      "path": "datasets/metadata/numeric_v2.json",
+      "bytes": 11177,
+      "sha256": "9113a80c68c28373b6fd626ced72ec3a1cfac038c0544f0d7613883cc9dbcf12"
     }
   ],
   "external_dependencies": {
@@ -125,9 +195,25 @@
     "reason_not_bundled": "Avoid redistributing GPL Java/model files with this source repository."
   },
   "notes": [
-    "Checksums apply to exact files listed.",
-    "Dataset, split IDs, reports and sample-level outputs are excluded.",
-    "PhoBERT tokenizer assets are included under upstream MIT; pretrained base weights are not included.",
-    "VnCoreNLP is an external GPL-3.0-or-later dependency and is not bundled."
-  ]
+    "Checksums apply to exact files listed here; SHA256SUMS also covers this manifest.",
+    "The frozen dataset ZIP and raw HTML, DOM, screenshots, visible text, split ID lists and per-sample prediction/error reports are excluded.",
+    "The reviewed feature table includes IDs, labels, fixed split markers, opaque leakage-group tokens and 67 numeric scalar features.",
+    "The source visible_text field was withheld after detecting contact-like strings; dom_truncated was withheld because it marks a label-confounded source format.",
+    "Five baseline models were selected with grouped CV on the training partition and fitted on its 243 rows. Holdout was not used to select or fit models.",
+    "The 35 aggregate baseline combinations are retained in artifacts/baseline/cv_model_comparison.csv.",
+    "Research model C, E and the initial confounded ALL_FEATURES model remain withheld as documented in catalog.json."
+  ],
+  "private_repository": true,
+  "feature_dataset": {
+    "path": "datasets/features/numeric_v2.csv",
+    "metadata": "datasets/metadata/numeric_v2.json",
+    "bytes": 72999,
+    "sha256": "b2781b11012360f4ef24734c229fefafb9009e8055d1300339cefdd44ac4530a",
+    "sample_count": 311,
+    "feature_count": 67,
+    "class_counts": {
+      "SAFE": 200,
+      "PHISHING": 111
+    }
+  }
 }

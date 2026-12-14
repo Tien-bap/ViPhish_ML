@@ -1,0 +1,118 @@
+{
+  "id": "dummy_url_only",
+  "status": "verified_for_release",
+  "artifact": {
+    "path": "model.joblib",
+    "bytes": 2376,
+    "sha256": "22e7ff524abba1f7d8595f60a329f3932d0c6d3d67643fdb9612c5fcb9c3fa71"
+  },
+  "model": {
+    "algorithm": "scikit-learn Dummy",
+    "feature_group": "URL_ONLY",
+    "feature_columns": [
+      "url_length",
+      "url_host_length",
+      "url_subdomain_count",
+      "url_dot_count",
+      "url_hyphen_count",
+      "url_digit_count",
+      "url_special_count",
+      "url_is_ip",
+      "url_https",
+      "url_query_parameter_count",
+      "url_path_depth",
+      "url_suspicious_keyword_count",
+      "url_punycode",
+      "url_entropy",
+      "url_has_at",
+      "url_has_port",
+      "url_fragment_length",
+      "url_query_length"
+    ],
+    "feature_count": 18,
+    "transformed_feature_count": 18,
+    "preprocessing": "Median imputation and StandardScaler(with_mean=False), fitted on train partition inside the serialized Pipeline.",
+    "preprocessing_feature_names": [
+      "numeric__url_length",
+      "numeric__url_host_length",
+      "numeric__url_subdomain_count",
+      "numeric__url_dot_count",
+      "numeric__url_hyphen_count",
+      "numeric__url_digit_count",
+      "numeric__url_special_count",
+      "numeric__url_is_ip",
+      "numeric__url_https",
+      "numeric__url_query_parameter_count",
+      "numeric__url_path_depth",
+      "numeric__url_suspicious_keyword_count",
+      "numeric__url_punycode",
+      "numeric__url_entropy",
+      "numeric__url_has_at",
+      "numeric__url_has_port",
+      "numeric__url_fragment_length",
+      "numeric__url_query_length"
+    ],
+    "estimator_parameters": {
+      "constant": null,
+      "random_state": null,
+      "strategy": "prior"
+    },
+    "sample_weighting": null
+  },
+  "labels": {
+    "0": "SAFE",
+    "1": "PHISHING"
+  },
+  "training": {
+    "dataset_sha256": "d313bcd3fbad6934486da04ab1e54987b38e0a7a772baa29337cff166faba32f",
+    "feature_dataset_sha256": "b2781b11012360f4ef24734c229fefafb9009e8055d1300339cefdd44ac4530a",
+    "feature_schema_version": 2,
+    "samples": 311,
+    "train_samples": 243,
+    "holdout_samples": 68,
+    "random_seed": 42,
+    "split_version": "grouped_holdout_seed42_v1",
+    "grouped_cv_folds": 5,
+    "fit_scope": "train partition only; holdout is not used for fitting or selection",
+    "train_groups": 202,
+    "holdout_groups": 57,
+    "group_overlap": 0
+  },
+  "selection": {
+    "criterion": "Highest pooled grouped out-of-fold Macro-F1 within each estimator; ties use phishing recall then average precision.",
+    "candidate_groups": [
+      "URL_ONLY",
+      "HTML_ONLY",
+      "TEXT_ONLY",
+      "URL_HTML"
+    ],
+    "test_set_used_for_selection": false,
+    "cv_oof": {
+      "oof_macro_f1": 0.39097744360902253,
+      "oof_recall_phishing": 0.0,
+      "oof_pr_auc_average_precision": 0.35339619266916705
+    },
+    "cv_source": "artifacts/baseline/cv_model_comparison.csv"
+  },
+  "dependencies": {
+    "Python": "3.14.4",
+    "joblib": "1.6.0",
+    "scikit-learn": "1.10.0",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3"
+  },
+  "evaluation": {
+    "accuracy": 0.6470588235294118,
+    "precision_phishing": 0.0,
+    "recall_phishing": 0.0,
+    "f1_phishing": 0.0,
+    "macro_f1": 0.39285714285714285,
+    "roc_auc": 0.5,
+    "pr_auc_average_precision": 0.35294117647058826,
+    "tn": 44,
+    "fp": 0,
+    "fn": 24,
+    "tp": 0,
+    "test_sample_count": 68
+  }
+}

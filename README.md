@@ -74,7 +74,7 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements-lock.txt
 ```
 
-Repository không kèm dataset. Lấy export được cấp quyền từ ViPhish_App, lưu bên ngoài Git (ví dụ `~/Downloads/`) và truyền đường dẫn tường minh cho các lệnh ở mục 7. CLI xác minh checksum trước khi xử lý.
+Repository không kèm Frozen Dataset ZIP hoặc raw page content. Feature dataset số đã rà soát nằm dưới `datasets/`; để trích xuất lại từ nguồn, cần export ZIP được cấp quyền, lưu bên ngoài Git (ví dụ `~/Downloads/`) và truyền đường dẫn cho các lệnh ở mục 7. CLI xác minh checksum trước khi xử lý.
 
 ## 6. Windows qua WSL2 hoặc máy ảo Ubuntu
 
@@ -134,7 +134,7 @@ Downloader py-vncorenlp lấy model từ nhánh upstream hiện thời; source h
 .venv/bin/python -m src.research_cli run --dataset "$DATASET"
 ```
 
-Baseline lưu `models/selected_model.joblib`; research lưu các artifact riêng dưới `models/research_models/`. `evaluate` chỉ xác minh lại đánh giá holdout đã lưu. Source hiện chưa có CLI/API dự đoán cho URL hoặc trang mới, cũng chưa có tích hợp inference với ViPhish_App; việc nạp joblib và tạo interface sử dụng model cần được triển khai, kiểm thử riêng trước khi dùng.
+Lệnh `src.cli train` vẫn lưu model tốt nhất chung vào `models/selected_model.joblib` và giữ nguyên 35 tổ hợp CV. Năm artifact được phát hành nằm độc lập dưới `artifacts/baseline/`; có thể tái huấn luyện các lựa chọn đã chốt bằng `src.retrain_baselines` theo mục 11. Research lưu artifact riêng dưới `models/research_models/`. `evaluate` kiểm tra metric holdout đã lưu. Chưa có CLI/API dự đoán cho URL hoặc trang mới, hay tích hợp inference với ViPhish_App.
 
 ## 9. Kiểm thử và khả năng tái lập
 
@@ -149,42 +149,91 @@ Baseline lưu `models/selected_model.joblib`; research lưu các artifact riêng
 .venv/bin/python -m pytest -q
 ```
 
-Test hiện có bao phủ loader bằng ZIP fixture nhỏ tạo trong test, kiểm tra hash/schema, feature và duplicate grouping, pipeline estimator, metric, một số nhánh XGBoost/TF-IDF/PhoBERT/stacking. Test không dùng dataset nghiên cứu, không chạy full CV trên 311 sample và không fine-tune PhoBERT. `configs/research_models.json` và random seed 42 mô tả một phần cấu hình; tái lập kết quả còn phụ thuộc đúng archive, cache/split, dependency lock, checkpoint PhoBERT và phiên bản model VnCoreNLP.
+Test hiện có bao phủ loader bằng ZIP fixture, feature và duplicate grouping, pipeline estimator, metric, các nhánh research, checksum/schema của feature release, load model và tái huấn luyện Dummy trong thư mục tạm. Test không chạy full CV trên 311 mẫu và không fine-tune PhoBERT. `configs/research_models.json`, `configs/baseline_release.json` và random seed 42 ghi cấu hình; chạy lại workflow A–E còn cần PhoBERT checkpoint và phiên bản VnCoreNLP phù hợp.
 
-## 10. Giới hạn và phần chưa triển khai
+## 10. Giới hạn và phạm vi dữ liệu
 
-- Dataset phải khớp checksum đã ghim; cập nhật dataset chưa được tự động hỗ trợ.
-- Không có demo dataset trong repository; test dùng fixture tổng hợp nhỏ, không đại diện dữ liệu nghiên cứu.
-- Chưa có API/CLI inference cho mẫu mới, dịch vụ triển khai, tích hợp App, calibration hoặc chọn ngưỡng theo chi phí vận hành.
-- Huấn luyện PhoBERT chạy CPU theo cấu hình research đã khai báo, cần base checkpoint riêng và có thể tốn thời gian, RAM, dung lượng lưu trữ. Các fine-tuned checkpoint được duyệt để chia sẻ nằm trong Git LFS.
-- Domain grouping dùng heuristic suffix offline; kết quả chỉ là nghiên cứu trên dữ liệu được cấp quyền, không phải bằng chứng sẵn sàng production.
-- Không có license riêng được thêm vào bản này. Việc sử dụng dữ liệu và source cần tuân theo quyền truy cập, chính sách nghiên cứu và giấy phép của các thành phần upstream.
+- Repository có feature dataset số đã rà soát, không có Frozen Dataset ZIP hoặc raw HTML, DOM, screenshot, hay visible text.
+- `visible_text` có chuỗi giống URL, email và số điện thoại nên bị loại. `dom_truncated` bị loại vì việc thiếu giá trị đánh dấu định dạng nguồn có tương quan trực tiếp với nhãn.
+- Vì raw text không được phát hành, feature dataset không tái tạo được nhánh TF-IDF của nhóm TEXT_ONLY. DOM-containing groups chỉ là exploratory do source-format confounding.
+- Holdout gồm 68 mẫu theo leakage group. Các metric holdout bên dưới được báo cáo một lần cho các model đã chọn bằng CV; holdout này cũng từng được dùng trong các workflow nghiên cứu trước, nên không phải đánh giá độc lập.
+- Grouping domain là heuristic suffix offline. Kết quả chỉ mô tả tập nghiên cứu này, không phải bằng chứng sẵn sàng production.
+- Chưa có CLI/API inference cho mẫu mới, dịch vụ triển khai, tích hợp ViPhish_App, calibration hay chọn ngưỡng theo chi phí vận hành.
+- PhoBERT fine-tuning cần checkpoint base riêng cùng VnCoreNLP; hướng dẫn và giấy phép upstream được ghi trong artifact README.
 
-## Những gì không được commit
+`.gitignore` tiếp tục loại raw dataset, database, local caches, reports, checkpoints, credentials và môi trường Python. Chỉ feature dataset đã rà soát trong `datasets/` và artifact đã duyệt trong `artifacts/` được theo dõi.
 
-`.gitignore` loại dataset/export ZIP, database, cache/feature, reports và dự đoán, checkpoint/model, virtualenv, file môi trường và file tạm. Chỉ đưa dữ liệu vào thư mục làm việc cục bộ; không thêm credentials hoặc dữ liệu nghiên cứu vào commit.
+## 11. Năm baseline model đã phát hành
 
-## 11. Model artifacts đã huấn luyện
+Các baseline độc lập, metadata và manifest nằm dưới `artifacts/baseline/`. Repository giữ nguyên bảng tổng hợp cả 35 tổ hợp tại [`artifacts/baseline/cv_model_comparison.csv`](artifacts/baseline/cv_model_comparison.csv). Catalog toàn bộ artifact, kể cả các model research chưa phát hành, ở [`artifacts/catalog.json`](artifacts/catalog.json); checksum và provenance ở [`artifacts/manifest.json`](artifacts/manifest.json) và [`artifacts/SHA256SUMS`](artifacts/SHA256SUMS).
 
-Các artifact đã kiểm kê nằm dưới `artifacts/` trên nhánh `develop`; dataset và output theo từng mẫu không được phát hành. Manifest và catalog ghi SHA-256, kích thước, label mapping, cấu hình, dependencies, feature schema và trạng thái phát hành: [`artifacts/manifest.json`](artifacts/manifest.json), [`artifacts/catalog.json`](artifacts/catalog.json). Tải và load chi tiết xem [`artifacts/README.md`](artifacts/README.md).
+| Model | Thuật toán | Feature group | Số đặc trưng | Bytes | Accuracy | Precision | Recall | F1 |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Dummy | Prior baseline | URL_ONLY | 18 | 2,376 | 0.6471 | 0.0000 | 0.0000 | 0.0000 |
+| Logistic Regression | Balanced, C=1, max_iter=2,500 | URL_HTML | 42 | 3,505 | 0.8824 | 0.7857 | 0.9167 | 0.8462 |
+| Random Forest | 250 trees, balanced_subsample | URL_ONLY | 18 | 401,232 | 0.8382 | 0.7407 | 0.8333 | 0.7843 |
+| Linear SVM | LinearSVC, balanced, C=1 | URL_HTML | 42 | 3,428 | 0.8676 | 0.7778 | 0.8750 | 0.8235 |
+| Gradient Boosting | 100 stages, balanced train weights | URL_ONLY | 18 | 24,658 | 0.8529 | 0.7917 | 0.7917 | 0.7917 |
 
-Source có 7 loại estimator tính cả Dummy prior làm baseline tham chiếu: Logistic Regression, Random Forest, Linear SVM, Gradient Boosting, XGBoost, PhoBERT fine-tuning và Dummy. Baseline đã so sánh các estimator bằng grouped CV; chỉ model được chọn và các artifact research đã lưu được tính là model artifacts bên dưới. Hai file initial run có cùng SHA-256 nên chỉ tính là một model duy nhất.
+Precision, recall and F1 use PHISHING as the positive class. All five models were selected independently using pooled grouped out-of-fold Macro-F1 on the training partition, with phishing recall and average precision as tie-breaks. `Dummy` has equal CV scores for all groups; URL_ONLY is the canonical reference. DOM_ONLY, URL_HTML_DOM and ALL_FEATURES remain in the 35-row comparison as exploratory groups. Selection did not use the holdout.
 
-Dataset huấn luyện là export có SHA-256 `d313bcd3fbad6934486da04ab1e54987b38e0a7a772baa29337cff166faba32f`, gồm 311 mẫu (200 SAFE, 111 PHISHING). Baseline dùng seed 42, 243 mẫu train, holdout nhóm 68 mẫu và 5 grouped folds. Research A–E dùng cùng dataset/split, seed 42, hai grouped outer folds cho A–D; E chỉ có kết quả holdout. Tất cả kết quả trong bảng là holdout 68 mẫu đã được dùng lại trong các lần phân tích, không phải đánh giá độc lập mới.
+The seven tested feature groups are URL_ONLY, HTML_ONLY, DOM_ONLY, TEXT_ONLY, URL_HTML, URL_HTML_DOM and ALL_FEATURES. The experiment crossed these groups with Dummy, Logistic Regression, Random Forest, Linear SVM and Gradient Boosting. TF-IDF vectorizers, imputation and scaling are fitted inside each training fold. Final models and their preprocessing pipelines were fitted on the 243 training samples only. Label mapping is `SAFE=0`, `PHISHING=1`.
 
-| Model đã lưu | Thuật toán và đầu vào | Kích thước gốc | Accuracy | Macro-F1 | Recall PHISHING | AP (average precision) | Trạng thái |
+The full model SHA-256 values, selected feature columns, CV metrics, fixed holdout metrics, parameters, split version and dependency versions are in each model's `metadata.json`. For example, the Random Forest metadata is [`artifacts/baseline/url_only_random_forest/metadata.json`](artifacts/baseline/url_only_random_forest/metadata.json).
+
+### Feature dataset
+
+[`datasets/features/numeric_v2.csv`](datasets/features/numeric_v2.csv) has 311 rows (200 SAFE, 111 PHISHING), 67 ordered numeric feature columns, sample IDs and labels. It also stores the fixed `train`/`holdout` split and opaque leakage-group tokens so a rebuild can keep groups together. Its size is 72,999 bytes; SHA-256 is `b2781b11012360f4ef24734c229fefafb9009e8055d1300339cefdd44ac4530a`. Full schema and provenance are in [`datasets/metadata/numeric_v2.json`](datasets/metadata/numeric_v2.json).
+
+URL, HTML, DOM and scalar text features use column prefixes. The 18 URL and 24 HTML columns make the 42-feature URL_HTML group; the three selected URL_ONLY models use the 18 URL features. The released feature table is for this private research repository and is not a sample of raw website content.
+
+Read the dataset and load the five pipelines without running predictions:
+
+```python
+import joblib
+import pandas as pd
+
+data = pd.read_csv("datasets/features/numeric_v2.csv")
+models = {
+    "dummy": joblib.load("artifacts/baseline/dummy_url_only/model.joblib"),
+    "logistic_regression": joblib.load(
+        "artifacts/baseline/url_html_logistic_regression/model.joblib"
+    ),
+    "random_forest": joblib.load("artifacts/baseline/url_only_random_forest/model.joblib"),
+    "linear_svm": joblib.load("artifacts/baseline/url_html_linear_svm/model.joblib"),
+    "gradient_boosting": joblib.load(
+        "artifacts/baseline/url_only_gradient_boosting/model.joblib"
+    ),
+}
+url_html_columns = [c for c in data if c.startswith(("url_", "html_"))]
+assert len(url_html_columns) == 42
+```
+
+### Retrain the five selected baselines
+
+Install the pinned baseline dependencies, then train the five fixed CV-selected pipelines from the released feature dataset:
+
+```bash
+.venv/bin/python -m pip install -r requirements-lock.txt
+.venv/bin/python -m src.retrain_baselines --output models/retrained_baseline
+```
+
+The command and Python loading/reading examples above were run against this release. The training command does not rerun 35 CV experiments or use holdout rows for fitting/selection. It writes separate joblib and metadata files under the ignored `models/retrained_baseline/` directory. Add `--evaluate-holdout` only to calculate the fixed holdout metrics; do not use them to tune or select a model.
+
+### Research model artifacts
+
+The separate A–E workflow remains unchanged. The published research bundles and withheld artifacts are catalogued below; PhoBERT's reported numbers are late-fusion results with model B (weight 0.5/0.5), not the text branch alone.
+
+| Model | Thuật toán và đầu vào | Kích thước gốc | Accuracy | Macro-F1 | Recall PHISHING | AP | Trạng thái |
 |---|---|---:|---:|---:|---:|---:|---|
-| Baseline URL+HTML | Logistic Regression; 42 đặc trưng URL/HTML | 3.505 B | 0,882 | 0,875 | 0,917 | 0,926 | Phát hành |
-| A_URL_XGBoost | XGBoost; URL (18 đặc trưng) | 17.147 B | 0,838 | 0,827 | 0,833 | 0,918 | Phát hành |
-| B_URL_HTML_XGBoost | XGBoost; URL+HTML (42 đặc trưng) | 17.710 B | 0,897 | 0,890 | 0,917 | 0,936 | Phát hành |
-| D PhoBERT First + B | PhoBERT; visible text, late fusion URL+HTML | 540.024.217 B | 0,706 | 0,622 | 0,333 | 0,789 | Phát hành qua Git LFS |
-| D PhoBERT Multi + B | PhoBERT; tối đa 8 text chunks, late fusion URL+HTML | 540.024.217 B | 0,765 | 0,698 | 0,417 | 0,892 | Phát hành qua Git LFS |
-| C TF-IDF Late Fusion | XGBoost + TF-IDF/Logistic Regression; URL+HTML+text | 373.910 B | 0,897 | 0,886 | 0,833 | 0,920 | Chưa phát hành: vocabulary có chuỗi số dạng liên hệ cần data-owner rà soát |
-| E Stacking A–D | Logistic Regression trên xác suất base models | 5.313 B | 0,882 | 0,875 | 0,917 | 0,969 | Chưa phát hành: phụ thuộc C và file gốc còn kèm ma trận OOF train 243×4 |
-| Initial ALL_FEATURES | Logistic Regression; URL+HTML+DOM+text | 518.846 B | 0,941 | 0,936 | 0,917 | 0,973 | Không phát hành: DOM HTML confound hoàn toàn với PHISHING; hai bản lưu giống hệt nhau |
+| A_URL_XGBoost | XGBoost; URL (18 đặc trưng) | 17,147 B | 0.838 | 0.827 | 0.833 | 0.918 | Published |
+| B_URL_HTML_XGBoost | XGBoost; URL+HTML (42 đặc trưng) | 17,710 B | 0.897 | 0.890 | 0.917 | 0.936 | Published |
+| D PhoBERT First + B | PhoBERT; text, late fusion URL+HTML | 540,024,217 B | 0.706 | 0.622 | 0.333 | 0.789 | Published through Git LFS |
+| D PhoBERT Multi + B | PhoBERT; up to 8 text chunks, late fusion URL+HTML | 540,024,217 B | 0.765 | 0.698 | 0.417 | 0.892 | Published through Git LFS |
+| C TF-IDF Late Fusion | XGBoost + TF-IDF/Logistic Regression | 373,910 B | 0.897 | 0.886 | 0.833 | 0.920 | Withheld: vocabulary needs data-owner review |
+| E Stacking A–D | Logistic Regression over base-model probabilities | 5,313 B | 0.882 | 0.875 | 0.917 | 0.969 | Withheld: includes OOF training data and depends on C |
+| Initial ALL_FEATURES | Logistic Regression; URL+HTML+DOM+text | 518,846 B | 0.941 | 0.936 | 0.917 | 0.973 | Exploratory only: DOM format is confounded with PHISHING |
 
-Model PhoBERT công bố ở đây là text branch đã fine-tune; các metric D trong bảng là hệ late fusion cùng model B với trọng số 0,5/0,5. Baseline initial ALL_FEATURES chỉ là kết quả thăm dò do tín hiệu DOM bị confound, không nên so sánh như kết quả độc lập. C được giữ lại cục bộ vì vocabulary TF-IDF có các feature dạng số dài/contact-like; không có chuỗi cụ thể nào được đưa vào catalog.
+The PhoBERT `model.safetensors` files use Git LFS. PhoBERT tokenizer assets are included with the upstream MIT license; pretrained base weights are not included. VnCoreNLP is an external GPL-3.0-or-later dependency and is not bundled. The dataset archive, raw page content and per-sample prediction/error reports are excluded.
 
-Hai file `model.safetensors` của D lớn hơn giới hạn file Git thông thường nên dùng Git LFS; mỗi file khoảng 540 MB. PhoBERT tokenizer assets cần cho preprocessing được lưu ở `artifacts/shared/phobert-tokenizer/` kèm license MIT của upstream. Pretrained base weights không được copy. VnCoreNLP RDRSegmenter không được đóng gói; đây là dependency GPL-3.0-or-later, có hướng dẫn cài từ upstream trong metadata và README artifacts.
-
-Model artifacts đã được load bằng dependencies trong lockfiles; PhoBERT tokenizer, hai model safetensors, XGBoost và baseline pipeline đều load được. Không chạy lại training, không fine-tune PhoBERT và không gọi prediction trên website mới. **CLI/API inference chưa được triển khai.** Các file weights có thể lưu dấu thống kê từ corpus huấn luyện; việc giữ repository Private và không phát hành raw dataset/sample-level output là một phần của phạm vi này.
+No CLI/API inference for the new website or ViPhish_App integration is included.
