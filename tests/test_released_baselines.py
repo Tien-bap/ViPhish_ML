@@ -20,7 +20,7 @@ def test_curated_feature_dataset_schema_and_provenance():
     dataset_path = ROOT / "datasets/features/numeric_v2.csv"
     metadata = _json(ROOT / "datasets/metadata/numeric_v2.json")
     digest = hashlib.sha256(dataset_path.read_bytes()).hexdigest()
-    frame = pd.read_csv(dataset_path)
+    frame = pd.read_csv(dataset_path, float_precision="round_trip")
 
     assert digest == metadata["file_sha256"]
     assert len(frame) == metadata["sample_count"] == 311
@@ -61,7 +61,7 @@ def test_cv_comparison_preserves_all_35_baseline_experiments():
 
 def test_all_released_baseline_models_load_with_their_feature_schema():
     dataset_metadata = _json(ROOT / "datasets/metadata/numeric_v2.json")
-    frame = pd.read_csv(ROOT / "datasets/features/numeric_v2.csv")
+    frame = pd.read_csv(ROOT / "datasets/features/numeric_v2.csv", float_precision="round_trip")
     config = _json(ROOT / "configs/baseline_release.json")
 
     for definition in config["models"]:

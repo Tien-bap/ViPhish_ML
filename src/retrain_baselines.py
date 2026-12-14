@@ -50,7 +50,9 @@ def load_release_features(dataset_path: Path, metadata_path: Path, config: dict)
     if metadata.get("feature_schema_version") != config.get("dataset_schema_version"):
         raise ValueError("Unsupported feature schema version")
 
-    frame = pd.read_csv(dataset_path)
+    # The released CSV uses 17 significant digits; round-trip mode preserves the
+    # exact float values from feature extraction during a clean rebuild.
+    frame = pd.read_csv(dataset_path, float_precision="round_trip")
     if len(frame) != metadata.get("sample_count"):
         raise ValueError("Feature dataset sample count does not match its metadata")
     if frame["sample_id"].duplicated().any():

@@ -27,7 +27,7 @@ Read the data and schema without loading any raw source content:
 import json
 import pandas as pd
 
-features = pd.read_csv("datasets/features/numeric_v2.csv")
+features = pd.read_csv("datasets/features/numeric_v2.csv", float_precision="round_trip")
 with open("datasets/metadata/numeric_v2.json", encoding="utf-8") as stream:
     metadata = json.load(stream)
 

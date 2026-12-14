@@ -172,7 +172,7 @@ Các baseline độc lập, metadata và manifest nằm dưới `artifacts/basel
 | Dummy | Prior baseline | URL_ONLY | 18 | 2,376 | 0.6471 | 0.0000 | 0.0000 | 0.0000 |
 | Logistic Regression | Balanced, C=1, max_iter=2,500 | URL_HTML | 42 | 3,505 | 0.8824 | 0.7857 | 0.9167 | 0.8462 |
 | Random Forest | 250 trees, balanced_subsample | URL_ONLY | 18 | 401,232 | 0.8382 | 0.7407 | 0.8333 | 0.7843 |
-| Linear SVM | LinearSVC, balanced, C=1 | URL_HTML | 42 | 3,428 | 0.8676 | 0.7778 | 0.8750 | 0.8235 |
+| Linear SVM | LinearSVC, balanced, C=1 | URL_HTML | 42 | 3,430 | 0.8676 | 0.7778 | 0.8750 | 0.8235 |
 | Gradient Boosting | 100 stages, balanced train weights | URL_ONLY | 18 | 24,658 | 0.8529 | 0.7917 | 0.7917 | 0.7917 |
 
 Precision, recall and F1 use PHISHING as the positive class. All five models were selected independently using pooled grouped out-of-fold Macro-F1 on the training partition, with phishing recall and average precision as tie-breaks. `Dummy` has equal CV scores for all groups; URL_ONLY is the canonical reference. DOM_ONLY, URL_HTML_DOM and ALL_FEATURES remain in the 35-row comparison as exploratory groups. Selection did not use the holdout.
@@ -183,7 +183,7 @@ The full model SHA-256 values, selected feature columns, CV metrics, fixed holdo
 
 ### Feature dataset
 
-[`datasets/features/numeric_v2.csv`](datasets/features/numeric_v2.csv) has 311 rows (200 SAFE, 111 PHISHING), 67 ordered numeric feature columns, sample IDs and labels. It also stores the fixed `train`/`holdout` split and opaque leakage-group tokens so a rebuild can keep groups together. Its size is 72,999 bytes; SHA-256 is `b2781b11012360f4ef24734c229fefafb9009e8055d1300339cefdd44ac4530a`. Full schema and provenance are in [`datasets/metadata/numeric_v2.json`](datasets/metadata/numeric_v2.json).
+[`datasets/features/numeric_v2.csv`](datasets/features/numeric_v2.csv) has 311 rows (200 SAFE, 111 PHISHING), 67 ordered numeric feature columns, sample IDs and labels. It also stores the fixed `train`/`holdout` split and opaque leakage-group tokens so a rebuild can keep groups together. Its size is 73,363 bytes; SHA-256 is `104e8dab83485d6ff7f3695e840f86e3b037c8e1e485cd236981da6d8ff5cf8b`. Read it with pandas `float_precision="round_trip"` to preserve the extracted float values exactly. Full schema and provenance are in [`datasets/metadata/numeric_v2.json`](datasets/metadata/numeric_v2.json).
 
 URL, HTML, DOM and scalar text features use column prefixes. The 18 URL and 24 HTML columns make the 42-feature URL_HTML group; the three selected URL_ONLY models use the 18 URL features. The released feature table is for this private research repository and is not a sample of raw website content.
 
@@ -193,7 +193,7 @@ Read the dataset and load the five pipelines without running predictions:
 import joblib
 import pandas as pd
 
-data = pd.read_csv("datasets/features/numeric_v2.csv")
+data = pd.read_csv("datasets/features/numeric_v2.csv", float_precision="round_trip")
 models = {
     "dummy": joblib.load("artifacts/baseline/dummy_url_only/model.joblib"),
     "logistic_regression": joblib.load(

@@ -55,7 +55,9 @@ The 311-row, 67-feature numeric dataset is in
 with schema, label mapping, split and provenance in
 [`../datasets/metadata/numeric_v2.json`](../datasets/metadata/numeric_v2.json).
 Its SHA-256 is
-`b2781b11012360f4ef24734c229fefafb9009e8055d1300339cefdd44ac4530a`.
+`104e8dab83485d6ff7f3695e840f86e3b037c8e1e485cd236981da6d8ff5cf8b`.
+CSV float values were written at 17 significant digits; use pandas
+`read_csv(..., float_precision="round_trip")` for exact restoration.
 
 The table preserves sample IDs, labels, an opaque leakage-group token and the
 fixed train/holdout assignment. It includes URL, HTML, DOM and scalar text

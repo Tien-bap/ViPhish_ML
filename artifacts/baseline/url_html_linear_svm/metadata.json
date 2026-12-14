@@ -3,8 +3,8 @@
   "status": "verified_for_release",
   "artifact": {
     "path": "model.joblib",
-    "bytes": 3428,
-    "sha256": "65cdce39c9bd2dbe78165ca96a38a347ee81d545d65c4cef70825f6716777ad6"
+    "bytes": 3430,
+    "sha256": "15a41d3bde01ab5e0f5c0d13d70651b07844e654012879c28ce1b70047fa9795"
   },
   "model": {
     "algorithm": "scikit-learn LinearSVM",
@@ -122,18 +122,18 @@
   },
   "training": {
     "dataset_sha256": "d313bcd3fbad6934486da04ab1e54987b38e0a7a772baa29337cff166faba32f",
-    "feature_dataset_sha256": "b2781b11012360f4ef24734c229fefafb9009e8055d1300339cefdd44ac4530a",
+    "feature_dataset_sha256": "104e8dab83485d6ff7f3695e840f86e3b037c8e1e485cd236981da6d8ff5cf8b",
     "feature_schema_version": 2,
     "samples": 311,
     "train_samples": 243,
     "holdout_samples": 68,
+    "train_groups": 202,
+    "holdout_groups": 57,
+    "group_overlap": 0,
     "random_seed": 42,
     "split_version": "grouped_holdout_seed42_v1",
     "grouped_cv_folds": 5,
-    "fit_scope": "train partition only; holdout is not used for fitting or selection",
-    "train_groups": 202,
-    "holdout_groups": 57,
-    "group_overlap": 0
+    "fit_scope": "train partition only; holdout is not used for fitting or selection"
   },
   "selection": {
     "criterion": "Highest pooled grouped out-of-fold Macro-F1 within each estimator; ties use phishing recall then average precision.",

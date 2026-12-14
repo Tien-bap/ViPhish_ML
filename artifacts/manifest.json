@@ -5,8 +5,8 @@
   "files": [
     {
       "path": "artifacts/README.md",
-      "bytes": 6122,
-      "sha256": "ba85cb76d7b70ae971dee7c618cd33507eb6bcd127cedb7c015290a515049351"
+      "bytes": 6258,
+      "sha256": "07d6bd8198b1d3f6129e8b58315e76832b84d0fa919a8e8f29b3e8255383c82f"
     },
     {
       "path": "artifacts/baseline/cv_model_comparison.csv",
@@ -16,7 +16,7 @@
     {
       "path": "artifacts/baseline/dummy_url_only/metadata.json",
       "bytes": 3421,
-      "sha256": "b213e158ef893ab24402d0d0c9e63fb448c72932c34022bc72c450a0568bd5b5"
+      "sha256": "f0d4f6c50dba7f93498c729a12cad0834381b754c3d5a89be145f983fc974c0b"
     },
     {
       "path": "artifacts/baseline/dummy_url_only/model.joblib",
@@ -26,22 +26,22 @@
     {
       "path": "artifacts/baseline/metadata.json",
       "bytes": 6865,
-      "sha256": "cec453c9c340c06353489cd3053bbf9160cccbb274b8fff9a892db1f59cf3c8f"
+      "sha256": "c2cfd969bc3df1af867449a850458fce8c6436fc8d1c48c3f2fccab97b060701"
     },
     {
       "path": "artifacts/baseline/url_html_linear_svm/metadata.json",
       "bytes": 5500,
-      "sha256": "a978252e3c54d9f1f96e603792910a85221d12717a241670dc34dae3ac40922c"
+      "sha256": "edeb9a113b34b715b6c80cbedc78f474b45475765e185fd33d981e087f779f1c"
     },
     {
       "path": "artifacts/baseline/url_html_linear_svm/model.joblib",
-      "bytes": 3428,
-      "sha256": "65cdce39c9bd2dbe78165ca96a38a347ee81d545d65c4cef70825f6716777ad6"
+      "bytes": 3430,
+      "sha256": "15a41d3bde01ab5e0f5c0d13d70651b07844e654012879c28ce1b70047fa9795"
     },
     {
       "path": "artifacts/baseline/url_html_logistic_regression/metadata.json",
       "bytes": 6278,
-      "sha256": "ee11719c808610d52bf2e34fc2033c260e4dcdefb5c71ec2d458d8129cdd1add"
+      "sha256": "480a774a266fc6b3a0de2e4516068c3508da0c4a85411d0833106ccc35aa60c7"
     },
     {
       "path": "artifacts/baseline/url_html_logistic_regression/model.joblib",
@@ -51,7 +51,7 @@
     {
       "path": "artifacts/baseline/url_only_gradient_boosting/metadata.json",
       "bytes": 4048,
-      "sha256": "17666cbb1662d6c899e0c9a6e08fa83cbb7193188dc43fbb2eeccd0447ba923a"
+      "sha256": "f1c28f45862c1077441dda3d75dc089a64c04d3ef54797a0cb8764447f049872"
     },
     {
       "path": "artifacts/baseline/url_only_gradient_boosting/model.joblib",
@@ -61,7 +61,7 @@
     {
       "path": "artifacts/baseline/url_only_random_forest/metadata.json",
       "bytes": 4005,
-      "sha256": "d9790196424a77a643f88c32a215f6dee1f7da1961092eb793ea93978c810bb4"
+      "sha256": "73e41c9bbc873eec3c0768b75f77cc983e297268ae2d981be53aa158e2a7adb8"
     },
     {
       "path": "artifacts/baseline/url_only_random_forest/model.joblib",
@@ -71,7 +71,7 @@
     {
       "path": "artifacts/catalog.json",
       "bytes": 19523,
-      "sha256": "27af9f63d69ca88c434d9c1504bbe2c5958b5ef4e18cae686677d16ce6c3c353"
+      "sha256": "ef586eed83503717cc69aa5d5a5bc6d0d8f0a4cf3bebc42dd9739b5d977212d1"
     },
     {
       "path": "artifacts/licenses/PhoBERT-MIT-LICENSE.txt",
@@ -155,18 +155,18 @@
     },
     {
       "path": "datasets/README.md",
-      "bytes": 2110,
-      "sha256": "1804615f2504e0766d927dffb16de0fb6e02fee8012525f81299deda00148891"
+      "bytes": 2140,
+      "sha256": "f45f59f7b730af19cbf54cbba70e2bece9080f27b264e4c28bb07222a33bfde6"
     },
     {
       "path": "datasets/features/numeric_v2.csv",
-      "bytes": 72999,
-      "sha256": "b2781b11012360f4ef24734c229fefafb9009e8055d1300339cefdd44ac4530a"
+      "bytes": 73363,
+      "sha256": "104e8dab83485d6ff7f3695e840f86e3b037c8e1e485cd236981da6d8ff5cf8b"
     },
     {
       "path": "datasets/metadata/numeric_v2.json",
-      "bytes": 11177,
-      "sha256": "9113a80c68c28373b6fd626ced72ec3a1cfac038c0544f0d7613883cc9dbcf12"
+      "bytes": 11316,
+      "sha256": "c53f0f4c2124aec7b561de4fde03026052532ce1eeb49d9ac7112fe94ab92c48"
     }
   ],
   "external_dependencies": {
@@ -198,6 +198,7 @@
     "Checksums apply to exact files listed here; SHA256SUMS also covers this manifest.",
     "The frozen dataset ZIP and raw HTML, DOM, screenshots, visible text, split ID lists and per-sample prediction/error reports are excluded.",
     "The reviewed feature table includes IDs, labels, fixed split markers, opaque leakage-group tokens and 67 numeric scalar features.",
+    "CSV values are serialized with 17 significant digits; pandas round-trip parsing preserves feature floats exactly.",
     "The source visible_text field was withheld after detecting contact-like strings; dom_truncated was withheld because it marks a label-confounded source format.",
     "Five baseline models were selected with grouped CV on the training partition and fitted on its 243 rows. Holdout was not used to select or fit models.",
     "The 35 aggregate baseline combinations are retained in artifacts/baseline/cv_model_comparison.csv.",
@@ -207,8 +208,8 @@
   "feature_dataset": {
     "path": "datasets/features/numeric_v2.csv",
     "metadata": "datasets/metadata/numeric_v2.json",
-    "bytes": 72999,
-    "sha256": "b2781b11012360f4ef24734c229fefafb9009e8055d1300339cefdd44ac4530a",
+    "bytes": 73363,
+    "sha256": "104e8dab83485d6ff7f3695e840f86e3b037c8e1e485cd236981da6d8ff5cf8b",
     "sample_count": 311,
     "feature_count": 67,
     "class_counts": {
