@@ -1,0 +1,35 @@
+{
+  "seed": 42,
+  "holdout_source": "reports/experiments/split.json (reused unchanged)",
+  "grouped_cv_folds": 2,
+  "outer_cv_seed": 42,
+  "inner_tuning_folds": 2,
+  "prediction_threshold": 0.5,
+  "late_fusion_weights": {"structured_xgboost": 0.5, "text_model": 0.5},
+  "phobert": {
+    "repo": "vinai/phobert-base",
+    "revision": "01daacda68afe13d83023d16ec647239e344a1e6",
+    "max_length": 256,
+    "max_chunks_per_sample": 8,
+    "batch_size": 2,
+    "learning_rate": 0.00002,
+    "weight_decay": 0.01,
+    "max_epochs": 2,
+    "early_stopping": "grouped internal validation, patience 1, Macro-F1 at threshold 0.5",
+    "chunk_aggregation": "mean of per-chunk positive-class probabilities",
+    "device": "CPU"
+  },
+  "ensemble": {
+    "method": "LogisticRegression stacking",
+    "base_columns": ["A_URL_XGBoost", "B_URL_HTML_XGBoost", "C_TFIDF_LateFusion", "D_PhoBERT_Multi_LateFusion"],
+    "meta_inputs": "grouped out-of-fold probabilities from training rows only",
+    "meta_C": 1.0
+  },
+  "features": {
+    "A": ["url_*"],
+    "B": ["url_*", "html_*"],
+    "C": ["url_*", "html_*", "visible_text TF-IDF"],
+    "D": ["url_*", "html_*", "visible_text PhoBERT"],
+    "excluded": ["dom_*", "text_* scalar summaries", "sample_id", "domain name", "artifact path", "capture provenance", "review metadata"]
+  }
+}

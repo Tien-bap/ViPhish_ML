@@ -1,0 +1,54 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.py[cod]
+
+# Local datasets, generated features, experiment reports and model outputs
+/data/
+/models/
+/reports/
+*.zip
+*.joblib
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.onnx
+*.db
+*.sqlite
+*.sqlite3
+*.sql
+*.dump
+*.bak
+*.backup
+*.tar
+*.tar.gz
+*.tgz
+
+# Collected web pages and screenshots
+*.html
+*.htm
+*.png
+*.jpg
+*.jpeg
+*.webp
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Temporary and operating-system files
+*.log
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
